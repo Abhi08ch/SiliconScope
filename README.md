@@ -90,23 +90,49 @@ Monthly series preserve dataset, source series, market, currency, methodology an
 
 ## Dashboard screenshot gallery
 
-The gallery includes the reviewed Data Quality capture. Other captures remain pending data-use review. [Screenshot review](docs/dashboard_screenshots.md)
+Seven original SiliconScope Power BI views from the November 30, 2026 historical snapshot. Targeted masks cover certain source prices and benchmark values. The original designs, verified aggregates, and calculated results remain visible. [Redaction and attribution notes](docs/dashboard_screenshots.md)
 
-| Page | Planned screenshot | Status |
-|---|---|---|
-| Executive overview | `screenshots/01_executive_overview.png` | Pending capture and review |
-| GPU Intelligence | `screenshots/02_gpu_intelligence.png` | Pending capture and review |
-| CPU Intelligence | `screenshots/03_cpu_intelligence.png` | Pending capture and review |
-| RAM & Storage Intelligence | `screenshots/04_ram_storage.png` | Pending capture and review |
-| Procurement | `screenshots/05_procurement.png` | Pending capture and review |
-| Data Quality | [View the reviewed capture](#data-quality-preview) | Included |
-| Forecasting | `screenshots/07_forecasting.png` | Pending capture and review |
+### Executive Overview
 
-### Data Quality preview
+![Executive overview with warehouse KPIs, matched-product changes, a rolling DDR4 average, and the US CPU index](screenshots/01_executive_overview_redacted.png)
+
+The warehouse metrics and GPU cohort summary are SiliconScope calculations. The RX 580 cohort uses HardwareDealsCo eBay asking prices for October 1–21, 2026, in USD with market geography unverified. The Australian retailer card retains calculated absolute savings for November 7, 2026. The individual PriceDrift quotes and percentage are masked. The DDR4 chart retains the three-month rolling average of Stanford DAM's Keepa-derived monthly series from August 2024 through November 2026. Monthly source values are masked. MemRadar's US matched-product figures compare November 2025 to November 2026, frozen December 1, 2026. The US CPU chained index is from **Pricify (pricify.ai)**, October 1–November 29, 2026, filtered and charted by SiliconScope under CC BY 4.0. [HardwareDealsCo dataset](https://github.com/HardwareDealsCo/gpu-deals) · [PriceDrift](https://pricedrift.com.au/methodology/) · [Stanford DAM](https://dam.stanford.edu/memory-prices.html) · [MemRadar November record](https://memradar.com/price-index/2026-11/) · [Pricify public release](https://github.com/pricify-ai/pc-hardware-prices) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+### GPU Intelligence
+
+![GPU Intelligence dashboard with historical condition cohorts and an MSRP comparison](screenshots/02_gpu_intelligence.png)
+
+SiliconScope calculated the counts, mean USD asking prices, dispersion and condition discount from HardwareDealsCo eBay listing observations. The selected RX 580 comparison covers October 1–21, 2026, with market geography unverified. The separate November 17–30, 2026 RTX 5060 Ti 16 GB comparison uses an aggregate of retailer-feed asking prices and the launch price NVIDIA announced April 15, 2025. HardwareDealsCo describes research and price tracking as uses of its dataset. Its MIT notice covers software and documentation. [HardwareDealsCo usage](https://github.com/HardwareDealsCo/gpu-deals#usage) · [Upstream MIT notice](https://github.com/HardwareDealsCo/gpu-deals/blob/main/LICENSE) · [NVIDIA launch announcement](https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Blackwell-GeForce-RTX-Arrives-for-Every-Gamer-Starting-at-299/)
+
+### CPU Intelligence
+
+![CPU Intelligence dashboard showing Australian CPU assortment prices and aggregate benchmark match coverage, with benchmark scores masked](screenshots/03_cpu_intelligence_redacted.png)
+
+The Australian panel shows SiliconScope's equal-product mean asking prices in AUD for September–November 2026 using PriceDrift observations. SiliconScope calculated exact-match coverage using historical priced US CPUs from the **Pricify (pricify.ai)** public archive, with eligible daily lows dated October 18–November 29, 2026, and a February 22, 2024 benchmark snapshot. Pricify prices are filtered excerpts under CC BY 4.0. Exact PassMark scores and ratios that reveal them when paired with prices are masked. [PriceDrift methodology](https://pricedrift.com.au/methodology/) · [Pricify public release](https://github.com/pricify-ai/pc-hardware-prices) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [PassMark score-republication policy](https://www.passmark.com/services/market-analysis.php)
+
+### RAM & Storage Intelligence
+
+![RAM and storage dashboard with rolling DDR4 averages, capacity medians, and matched-product changes](screenshots/04_ram_storage_redacted.png)
+
+The rolling averages and change KPIs are SiliconScope calculations on Stanford DAM's Keepa-derived DDR4 monthly USD/GB series, August 2024–November 2026, with market unverified. The monthly source trace and latest source price are masked. Credit **MemRadar** for the November 2026 US capacity medians and November 2025–November 2026 matched-product changes, frozen December 1, 2026. [Stanford DAM](https://dam.stanford.edu/memory-prices.html) · [MemRadar aggregate-data reuse](https://memradar.com/data/) · [MemRadar November record](https://memradar.com/price-index/2026-11/)
+
+### Procurement
+
+![Retailer procurement dashboard with Australian savings and a historical US product price lookup](screenshots/05_procurement_redacted.png)
+
+The Australian panel uses PriceDrift's November 2026 captured quotes, with November 7 selected. SiliconScope's absolute savings and table spreads remain visible. The source quote endpoints and corresponding rates are masked because those fields together can reveal individual offers. The US lookup shows the November 8, 2026 USD daily low from **Pricify (pricify.ai)**, filtered from its public release by SiliconScope under CC BY 4.0. [PriceDrift data and methods](https://pricedrift.com.au/methodology/) · [Pricify public release](https://github.com/pricify-ai/pc-hardware-prices) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+### Data Quality
 
 ![Power BI Data Quality page with warehouse record counts, eligibility coverage, and validation notes](screenshots/06_data_quality.png)
 
 This capture shows warehouse-level aggregates. The test card is from an earlier report snapshot. The full suite now passes 116 tests.
+
+### Forecasting
+
+![Forecasting dashboard with scenario controls, model scores and forecast reliability metrics](screenshots/07_forecasting_redacted.png)
+
+SiliconScope evaluated the naive primary model on Stanford DAM's Keepa-derived monthly DDR4 series, August 2024–November 2026, in USD/GB with market unverified. The price cards and actual and forecast traces are masked because the flat naive forecast repeats the last observed monthly value. The three-month horizon through February 2027, projected change, model performance, holdout coverage and uncertainty status remain visible. [Stanford DAM methodology](https://dam.stanford.edu/memory-prices.html) · [Forecast integration and validation](reports/forecasting/mysql_integration.md)
 
 ## Repository structure
 

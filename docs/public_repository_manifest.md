@@ -10,12 +10,12 @@ Prepare a standalone SiliconScope release directory outside the unrelated ancest
 | `sql/` | The seven numbered scripts and all `sql/analysis/*.sql` business query files. |
 | `excel/` | `build_business_dashboard.py` and `finalize_dashboard.ps1`. |
 | `powerbi/` | `SiliconScope_Theme.json` and `forecasting_model_guide.md`. |
-| `docs/`, `screenshots/` | `repository_audit.md`, `setup.md`, `dataset_attribution.md`, `public_repository_manifest.md`, `dashboard_screenshots.md`, `screenshots/.gitkeep`, and the reviewed `screenshots/06_data_quality.png`. The other six captures remain outside the release. |
+| `docs/`, `screenshots/` | `repository_audit.md`, `setup.md`, `dataset_attribution.md`, `public_repository_manifest.md`, `dashboard_screenshots.md`, `screenshots/.gitkeep`, and the [seven approved gallery PNGs](dashboard_screenshots.md#approved-gallery-files) listed by exact filename. The original versions of the five masked captures remain excluded. |
 | `reports/` | `mysql_model_design.md`, `mysql_schema_summary.md` and `forecasting/mysql_integration.md`. These are design and aggregate validation documents. |
 
 **Keep private by default.** All `data/` files, staging and quarantine exports, raw snapshots and archive packages, MySQL dumps, the real `.env`, virtual environments, caches, logs, all other generated reports, all three XLSX files, the PBIX, and any screenshots pending inspection. Treat raw samples, SQL query sample outputs, per-series actuals and forecasts, residuals, product links, provenance-rich validation files and package metadata as sensitive to data rights or local context.
 
-The portfolio README links the approved Data Quality capture and retains text placeholders for six held captures. The [MIT License](../LICENSE) names Abhimanyu Chauhan as the copyright holder for original SiliconScope code that he has the right to license. Third-party datasets, third-party assets, and restricted analytical artifacts are outside that license grant. The parent workspace files and Git history are outside the release boundary.
+The README displays seven approved gallery images. Five use targeted pixel masks, and two are unchanged. The [screenshot publication review](dashboard_screenshots.md) identifies the masked panels and records source attribution. The [MIT License](../LICENSE) names Abhimanyu Chauhan as the copyright holder for original SiliconScope code that he has the right to license. Third-party datasets, third-party assets, and restricted analytical artifacts are outside that license grant. The parent workspace files and Git history are outside the release boundary.
 
 ## Before publication
 
