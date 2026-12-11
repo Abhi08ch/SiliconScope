@@ -1,0 +1,47 @@
+{
+  "phase": "11.1",
+  "as_of": "2026-11-30",
+  "reporting_catalog": "config/reporting_catalog.json",
+  "prior_readiness": "reports/etl/post_etl_forecast_readiness.json",
+  "candidate_view": "rpt_current_monthly_candidates",
+  "parent_view": "rpt_monthly_memory_series",
+  "expected_candidate_count": 14,
+  "history_policy": {
+    "fresh_max_lag_months": 0,
+    "stale_after_months": 2,
+    "minimum_origins": 6,
+    "annual_period": 12,
+    "full_seasonal_training_months": 36,
+    "minimum_training_by_horizon": {"3": 18, "6": 24, "12": 36}
+  },
+  "models": {
+    "Naive": {"minimum_training_months": 1, "specification": "Repeat the last observed price."},
+    "Seasonal naive": {"minimum_training_months": 12, "annual": true, "specification": "Repeat the last observed price from the target calendar month."},
+    "Linear regression": {"minimum_training_months": 18, "specification": "Price on elapsed calendar months."},
+    "Holt exponential smoothing": {"minimum_training_months": 18, "specification": "Additive trend; any damping choice is fixed in advance or tuned within training."},
+    "Holt-Winters": {"minimum_training_months": 36, "annual": true, "specification": "Additive annual seasonality and additive trend."},
+    "ARIMA": {"minimum_training_months": 24, "specification": "Prespecify small orders or select orders within training only."},
+    "SARIMA": {"minimum_training_months": 36, "annual": true, "specification": "Prespecify small orders with period 12 or select within training only."}
+  },
+  "backtesting": {
+    "schedule": "Use the latest uninterrupted block of single, finite, positive monthly observations. Expand from its first month and advance one month per origin. Score the exact h-step target. Every intervening month and the target must exist. The origin and target dates are fixed for every included model at each series and horizon. Include the annual model panel only if three full annual cycles of training leave at least six shared origins.",
+    "rationale": "The forecast design uses at least six origins as a feasibility floor. Longer horizons require more training to limit reliance on short price histories. Adjacent origins and long-horizon forecast windows overlap, so treat their errors as dependent.",
+    "annual_review": "In the modelling phase, inspect detrended annual patterns within each training fold and evaluate seasonal models against naive and nonseasonal models on the fixed shared origins.",
+    "preprocessing": "Use original prices and calendar months. Retain genuine spikes. Fit any transformations, lag features, order selection, and tuning on data available at each origin. Inverse-transform forecasts before scoring. If tuning is needed, use chronological inner folds within the training span. Full-history diagnostic flags are for review and cannot determine earlier fold preprocessing. Use only releases available at each origin if point-in-time vintages become available.",
+    "failures": "Keep the fixed origin schedule. Record failed fits and non-finite predictions by model and origin. Report coverage and withhold ranking on a metric when a model lacks its full scheduled, evaluable support."
+  },
+  "metrics": {
+    "MAE": "Mean absolute error in the series unit.",
+    "RMSE": "Square root of mean squared error in the series unit.",
+    "sMAPE": "Mean of 200 * abs(actual - forecast) / (abs(actual) + abs(forecast)), in percent. A zero denominator is undefined.",
+    "MASE": "Mean of absolute errors divided per fold by the mean absolute lag-1 naive difference in that fold's training data. Use the same lag-1 scale for all models, including seasonal models. A zero scale or missing lag pairs makes that fold undefined.",
+    "undefined": "Record undefined fold metrics as null with a reason and report the defined/scheduled counts. A missing or non-finite actual or forecast makes the fold unscorable. Withhold the aggregate ranking for metrics with incomplete support. Do not pool absolute errors across different units or series."
+  },
+  "diagnostics": {
+    "outlier_mad_threshold": 3.5,
+    "outlier_minimum_changes": 12,
+    "outlier_minimum_price_ratio": 1.2,
+    "break_window_months": 6,
+    "break_minimum_price_ratio": 1.3
+  }
+}

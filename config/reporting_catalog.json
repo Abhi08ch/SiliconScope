@@ -1,0 +1,1104 @@
+{
+  "analytical_window": [
+    "2021-01-01",
+    "2026-11-30"
+  ],
+  "views": {
+    "rpt_table_coverage": {
+      "purpose": "Committed source and headline coverage",
+      "grain": "One warehouse source table",
+      "columns": [
+        {
+          "name": "table_id",
+          "data_type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "loaded_records",
+          "data_type": "bigint unsigned",
+          "nullable": false
+        },
+        {
+          "name": "headline_records",
+          "data_type": "bigint unsigned",
+          "nullable": false
+        },
+        {
+          "name": "headline_share_pct",
+          "data_type": "decimal(26,2)",
+          "nullable": true
+        }
+      ],
+      "candidate_key": [
+        "table_id"
+      ],
+      "row_count": 20,
+      "distinct_keys": 20,
+      "null_key_rows": 0,
+      "supported_filters": [
+        "table_id"
+      ],
+      "currency_market_rules": "Manifest coverage counts contain no monetary measures.",
+      "methodology": "ETL manifest",
+      "intended_use": "QA scorecard",
+      "known_limitations": "Headline shares reflect source-specific rules and distinct grains.",
+      "grain_check_seconds": 0.001
+    },
+    "rpt_gpu_condition_month": {
+      "purpose": "GPU asking-price cohorts",
+      "grain": "Source/month/chipset/brand/condition/marketplace/market/currency",
+      "columns": [
+        {
+          "name": "dataset_id",
+          "data_type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "month_start",
+          "data_type": "date",
+          "nullable": true
+        },
+        {
+          "name": "chipset",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "brand",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "product_condition",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "marketplace",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "market",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "price_type",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "measurement_unit",
+          "data_type": "varchar(11)",
+          "nullable": false
+        },
+        {
+          "name": "observations",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "observed_days",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "first_observation",
+          "data_type": "date",
+          "nullable": true
+        },
+        {
+          "name": "last_observation",
+          "data_type": "date",
+          "nullable": true
+        },
+        {
+          "name": "mean_price",
+          "data_type": "decimal(64,30)",
+          "nullable": true
+        },
+        {
+          "name": "min_price",
+          "data_type": "decimal(60,30)",
+          "nullable": true
+        },
+        {
+          "name": "max_price",
+          "data_type": "decimal(60,30)",
+          "nullable": true
+        },
+        {
+          "name": "price_stddev",
+          "data_type": "double",
+          "nullable": true
+        }
+      ],
+      "candidate_key": [
+        "dataset_id",
+        "month_start",
+        "chipset",
+        "brand",
+        "product_condition",
+        "marketplace",
+        "market",
+        "currency"
+      ],
+      "row_count": 3463,
+      "distinct_keys": 3463,
+      "null_key_rows": 0,
+      "supported_filters": [
+        "brand",
+        "chipset",
+        "currency",
+        "dataset_id",
+        "market",
+        "marketplace",
+        "measurement_unit",
+        "month_start",
+        "product_condition"
+      ],
+      "currency_market_rules": "Use recorded market/currency and keep them in grouping keys. Blank index currency is nonmonetary.",
+      "methodology": "HardwareDeals eligible listing observations grouped by UPPER(TRIM(chipset)); pooled directly from listing rows",
+      "intended_use": "Condition and volatility comparisons",
+      "known_limitations": "No seller geography inferred. Repeat appearances on different days can contribute. October ends on the 21st.",
+      "grain_check_seconds": 19.1,
+      "listing_observations": 837505,
+      "listings_with_assigned_market": 0,
+      "case_insensitive_duplicate_keys": 0
+    },
+    "rpt_aud_retailer_daily_spread": {
+      "purpose": "Same-day price spreads",
+      "grain": "Source product/day/market/currency/condition",
+      "columns": [
+        {
+          "name": "dataset_id",
+          "data_type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "product_id",
+          "data_type": "varchar(191)",
+          "nullable": false
+        },
+        {
+          "name": "observation_date",
+          "data_type": "date",
+          "nullable": false
+        },
+        {
+          "name": "market",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "product_condition",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "product_name",
+          "data_type": "varchar(142)",
+          "nullable": true
+        },
+        {
+          "name": "category",
+          "data_type": "varchar(32)",
+          "nullable": true
+        },
+        {
+          "name": "retailers",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "lowest_price",
+          "data_type": "decimal(64,30)",
+          "nullable": true
+        },
+        {
+          "name": "highest_price",
+          "data_type": "decimal(64,30)",
+          "nullable": true
+        },
+        {
+          "name": "retailer_spread",
+          "data_type": "decimal(65,30)",
+          "nullable": true
+        }
+      ],
+      "candidate_key": [
+        "dataset_id",
+        "product_id",
+        "observation_date",
+        "market",
+        "currency",
+        "product_condition"
+      ],
+      "row_count": 709,
+      "distinct_keys": 709,
+      "null_key_rows": 0,
+      "supported_filters": [
+        "category",
+        "currency",
+        "dataset_id",
+        "market",
+        "observation_date",
+        "product_condition",
+        "product_id"
+      ],
+      "currency_market_rules": "Use recorded market/currency and keep them in grouping keys. Blank index currency is nonmonetary.",
+      "methodology": "PriceDrift eligible in-stock comparable retailer observations",
+      "intended_use": "Retailer spread drilldown",
+      "known_limitations": "Require two known in-stock retailers. Drop unresolved inconsistent prices within the same retailer/day.",
+      "grain_check_seconds": 0.2
+    },
+    "rpt_pricify_latest_available": {
+      "purpose": "Latest verified available US price",
+      "grain": "Source category/product/market/currency",
+      "columns": [
+        {
+          "name": "record_id",
+          "data_type": "char(64)",
+          "nullable": false
+        },
+        {
+          "name": "dataset_id",
+          "data_type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "product_id",
+          "data_type": "varchar(191)",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "data_type": "varchar(94)",
+          "nullable": false
+        },
+        {
+          "name": "maker",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "model",
+          "data_type": "varchar(48)",
+          "nullable": true
+        },
+        {
+          "name": "category",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "site",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "observation_date",
+          "data_type": "date",
+          "nullable": false
+        },
+        {
+          "name": "market",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "retailer",
+          "data_type": "varchar(32)",
+          "nullable": true
+        },
+        {
+          "name": "price",
+          "data_type": "decimal(60,30)",
+          "nullable": true
+        },
+        {
+          "name": "retailers_in_stock",
+          "data_type": "bigint unsigned",
+          "nullable": false
+        },
+        {
+          "name": "shops_in_stock",
+          "data_type": "bigint unsigned",
+          "nullable": false
+        }
+      ],
+      "candidate_key": [
+        "dataset_id",
+        "category",
+        "product_id",
+        "market",
+        "currency"
+      ],
+      "row_count": 1276,
+      "distinct_keys": 1276,
+      "null_key_rows": 0,
+      "supported_filters": [
+        "category",
+        "currency",
+        "dataset_id",
+        "market",
+        "observation_date",
+        "product_id"
+      ],
+      "currency_market_rules": "Use recorded market/currency and keep them in grouping keys. Blank index currency is nonmonetary.",
+      "methodology": "Pricify daily lowest offer when known in stock",
+      "intended_use": "Product price lookup",
+      "known_limitations": "Latest captured date can vary by product. Daily lows do not represent all offers.",
+      "grain_check_seconds": 0.489
+    },
+    "rpt_gpu_msrp_premium": {
+      "purpose": "Observed asking premium to cited reference",
+      "grain": "Verified retailer-feed offer",
+      "columns": [
+        {
+          "name": "record_id",
+          "data_type": "char(64)",
+          "nullable": false
+        },
+        {
+          "name": "dataset_id",
+          "data_type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "observation_date",
+          "data_type": "date",
+          "nullable": true
+        },
+        {
+          "name": "product_id",
+          "data_type": "varchar(191)",
+          "nullable": false
+        },
+        {
+          "name": "product_label",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "vram_gb",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "seller",
+          "data_type": "varchar(34)",
+          "nullable": false
+        },
+        {
+          "name": "market",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "measurement_unit",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "asking_price",
+          "data_type": "decimal(60,30)",
+          "nullable": false
+        },
+        {
+          "name": "reference_msrp",
+          "data_type": "decimal(60,30)",
+          "nullable": false
+        },
+        {
+          "name": "premium_pct",
+          "data_type": "decimal(60,30)",
+          "nullable": false
+        },
+        {
+          "name": "msrp_citation",
+          "data_type": "text",
+          "nullable": false
+        }
+      ],
+      "candidate_key": [
+        "record_id"
+      ],
+      "row_count": 92,
+      "distinct_keys": 92,
+      "null_key_rows": 0,
+      "supported_filters": [
+        "currency",
+        "market",
+        "measurement_unit",
+        "observation_date",
+        "record_id"
+      ],
+      "currency_market_rules": "Use recorded market/currency and keep them in grouping keys. Blank index currency is nonmonetary.",
+      "methodology": "GPU listing feed's own model and VRAM reference MSRP",
+      "intended_use": "Offer/MSRP comparison",
+      "known_limitations": "Reference MSRP can be a chip-family starting price. Market is unverified. Board-level variants may carry different premiums.",
+      "grain_check_seconds": 0.006
+    },
+    "rpt_monthly_memory_series": {
+      "purpose": "Monthly RAM and storage prices",
+      "grain": "Source/series/method/market/currency/unit/month",
+      "columns": [
+        {
+          "name": "dataset_id",
+          "data_type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "series_id",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "methodology",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "market",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "measurement_unit",
+          "data_type": "varchar(22)",
+          "nullable": false
+        },
+        {
+          "name": "month_start",
+          "data_type": "date",
+          "nullable": true
+        },
+        {
+          "name": "price_value",
+          "data_type": "decimal(64,30)",
+          "nullable": true
+        },
+        {
+          "name": "source_observations",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "product_count",
+          "data_type": "bigint unsigned",
+          "nullable": true
+        }
+      ],
+      "candidate_key": [
+        "dataset_id",
+        "series_id",
+        "methodology",
+        "market",
+        "currency",
+        "measurement_unit",
+        "month_start"
+      ],
+      "row_count": 752,
+      "distinct_keys": 752,
+      "null_key_rows": 0,
+      "supported_filters": [
+        "currency",
+        "dataset_id",
+        "market",
+        "measurement_unit",
+        "methodology",
+        "month_start",
+        "series_id"
+      ],
+      "currency_market_rules": "Use recorded market/currency and keep them in grouping keys. Blank index currency is nonmonetary.",
+      "methodology": "MemRadar reported monthly levels and Stanford average of eligible source prices within month",
+      "intended_use": "Time-series reporting",
+      "known_limitations": "USD per product and price per GB are separate measures. Historical methods and catalog composition vary.",
+      "grain_check_seconds": 0.014
+    },
+    "rpt_current_monthly_candidates": {
+      "purpose": "Current monthly screening candidates",
+      "grain": "Source/series/method/market/currency/unit/month",
+      "columns": [
+        {
+          "name": "dataset_id",
+          "data_type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "series_id",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "methodology",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "market",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "measurement_unit",
+          "data_type": "varchar(22)",
+          "nullable": false
+        },
+        {
+          "name": "month_start",
+          "data_type": "date",
+          "nullable": true
+        },
+        {
+          "name": "price_value",
+          "data_type": "decimal(64,30)",
+          "nullable": true
+        },
+        {
+          "name": "source_observations",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "product_count",
+          "data_type": "bigint unsigned",
+          "nullable": true
+        }
+      ],
+      "candidate_key": [
+        "dataset_id",
+        "series_id",
+        "methodology",
+        "market",
+        "currency",
+        "measurement_unit",
+        "month_start"
+      ],
+      "row_count": 695,
+      "distinct_keys": 695,
+      "null_key_rows": 0,
+      "supported_filters": [
+        "currency",
+        "dataset_id",
+        "market",
+        "measurement_unit",
+        "methodology",
+        "month_start",
+        "series_id"
+      ],
+      "currency_market_rules": "Use recorded market/currency and keep them in grouping keys. Blank index currency is nonmonetary.",
+      "methodology": "Eligible MemRadar monthly levels and Stanford Keepa series identified in post-ETL readiness",
+      "intended_use": "Model input screening",
+      "known_limitations": "November 2026 assessment. Coverage screen alone does not establish forecast accuracy.",
+      "grain_check_seconds": 0.007
+    },
+    "rpt_pricify_published_indices": {
+      "purpose": "Published index levels",
+      "grain": "Source index/day",
+      "columns": [
+        {
+          "name": "dataset_id",
+          "data_type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "index_id",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "observation_date",
+          "data_type": "date",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "market",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "data_type": "varchar(24)",
+          "nullable": true
+        },
+        {
+          "name": "unit",
+          "data_type": "varchar(32)",
+          "nullable": true
+        },
+        {
+          "name": "chained_value",
+          "data_type": "decimal(60,30)",
+          "nullable": true
+        },
+        {
+          "name": "level",
+          "data_type": "decimal(60,30)",
+          "nullable": true
+        },
+        {
+          "name": "measured",
+          "data_type": "bigint unsigned",
+          "nullable": false
+        }
+      ],
+      "candidate_key": [
+        "dataset_id",
+        "index_id",
+        "observation_date"
+      ],
+      "row_count": 420,
+      "distinct_keys": 420,
+      "null_key_rows": 0,
+      "supported_filters": [
+        "currency",
+        "dataset_id",
+        "index_id",
+        "market",
+        "observation_date"
+      ],
+      "currency_market_rules": "Use recorded market/currency and keep them in grouping keys. Blank index currency is nonmonetary.",
+      "methodology": "Pricify daily chained values or published levels",
+      "intended_use": "Index charts with separate units",
+      "known_limitations": "Unitless values and launch-premium percentages have no currency. Do not aggregate incompatible indices.",
+      "grain_check_seconds": 0.005
+    },
+    "rpt_memradar_matched_changes": {
+      "purpose": "Same-product year-over-year changes",
+      "grain": "Source/segment/month/base month/metric/version",
+      "columns": [
+        {
+          "name": "dataset_id",
+          "data_type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "segment",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "comparison_month",
+          "data_type": "varchar(10)",
+          "nullable": false
+        },
+        {
+          "name": "base_month",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "metric_id",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "metric_version",
+          "data_type": "bigint unsigned",
+          "nullable": false
+        },
+        {
+          "name": "market",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "measurement_unit",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "median_change_pct",
+          "data_type": "decimal(60,30)",
+          "nullable": false
+        },
+        {
+          "name": "p25_change_pct",
+          "data_type": "decimal(60,30)",
+          "nullable": false
+        },
+        {
+          "name": "p75_change_pct",
+          "data_type": "decimal(60,30)",
+          "nullable": false
+        },
+        {
+          "name": "pair_count",
+          "data_type": "bigint unsigned",
+          "nullable": false
+        }
+      ],
+      "candidate_key": [
+        "dataset_id",
+        "segment",
+        "comparison_month",
+        "base_month",
+        "metric_id",
+        "metric_version"
+      ],
+      "row_count": 4,
+      "distinct_keys": 4,
+      "null_key_rows": 0,
+      "supported_filters": [
+        "base_month",
+        "comparison_month",
+        "dataset_id",
+        "market",
+        "measurement_unit",
+        "metric_id",
+        "metric_version",
+        "segment"
+      ],
+      "currency_market_rules": "Use recorded market/currency and keep them in grouping keys. Blank index currency is nonmonetary.",
+      "methodology": "MemRadar median paired-product change and quartiles",
+      "intended_use": "Matched-change scorecard",
+      "known_limitations": "Values are percentages as published. Preserve matched counts and kept catalog limits.",
+      "grain_check_seconds": 0.002
+    },
+    "rpt_cpu_brand_price_panel": {
+      "purpose": "Compare equal-product asking-price means for sampled Australian CPU assortments",
+      "grain": "Source/segment/brand/market/currency/condition/inclusive reporting period",
+      "columns": [
+        {
+          "name": "dataset_id",
+          "data_type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "segment",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "brand",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "market",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "product_condition",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "period_start",
+          "data_type": "date",
+          "nullable": true
+        },
+        {
+          "name": "period_end",
+          "data_type": "date",
+          "nullable": true
+        },
+        {
+          "name": "price_type",
+          "data_type": "varchar(19)",
+          "nullable": false
+        },
+        {
+          "name": "measurement_unit",
+          "data_type": "varchar(12)",
+          "nullable": false
+        },
+        {
+          "name": "product_count",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "observation_count",
+          "data_type": "decimal(42,0)",
+          "nullable": true
+        },
+        {
+          "name": "equal_product_mean_price",
+          "data_type": "decimal(38,2)",
+          "nullable": true
+        }
+      ],
+      "candidate_key": [
+        "dataset_id",
+        "segment",
+        "brand",
+        "market",
+        "currency",
+        "product_condition",
+        "period_start",
+        "period_end"
+      ],
+      "row_count": 2,
+      "distinct_keys": 2,
+      "null_key_rows": 0,
+      "supported_filters": [
+        "brand",
+        "currency",
+        "dataset_id",
+        "market",
+        "measurement_unit",
+        "period_end",
+        "period_start",
+        "product_condition",
+        "segment"
+      ],
+      "currency_market_rules": "Use recorded market/currency and keep them in grouping keys. Blank index currency is nonmonetary.",
+      "methodology": "PriceDrift headline-eligible CPU offers. Average each source product first, then weight products equally.",
+      "intended_use": "Power BI CPU brand and segment comparison",
+      "known_limitations": "Fixed Sep\u2013Nov 2026 panel. Different products and performance tiers prevent an estimate of like-for-like brand premium.",
+      "grain_check_seconds": 0.312,
+      "case_insensitive_duplicate_keys": 0
+    },
+    "rpt_cpu_performance_value": {
+      "purpose": "Compare CPU Mark points per USD for uniquely matched CPUs",
+      "grain": "One latest Pricify CPU quote per source-scoped product/market/currency",
+      "columns": [
+        {
+          "name": "dataset_id",
+          "data_type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "product_id",
+          "data_type": "varchar(191)",
+          "nullable": false
+        },
+        {
+          "name": "cpu_name",
+          "data_type": "varchar(94)",
+          "nullable": false
+        },
+        {
+          "name": "manufacturer",
+          "data_type": "varchar(32)",
+          "nullable": false
+        },
+        {
+          "name": "benchmark_dataset_id",
+          "data_type": "varchar(64)",
+          "nullable": true
+        },
+        {
+          "name": "benchmark_score",
+          "data_type": "decimal(60,30)",
+          "nullable": true
+        },
+        {
+          "name": "benchmark_snapshot_date",
+          "data_type": "date",
+          "nullable": true
+        },
+        {
+          "name": "latest_price",
+          "data_type": "decimal(60,30)",
+          "nullable": true
+        },
+        {
+          "name": "observation_date",
+          "data_type": "date",
+          "nullable": false
+        },
+        {
+          "name": "market",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "price_type",
+          "data_type": "varchar(41)",
+          "nullable": false
+        },
+        {
+          "name": "price_unit",
+          "data_type": "varchar(12)",
+          "nullable": false
+        },
+        {
+          "name": "benchmark_unit",
+          "data_type": "varchar(8)",
+          "nullable": false
+        },
+        {
+          "name": "cpu_mark_points_per_usd",
+          "data_type": "decimal(38,2)",
+          "nullable": true
+        }
+      ],
+      "candidate_key": [
+        "dataset_id",
+        "product_id",
+        "market",
+        "currency"
+      ],
+      "row_count": 51,
+      "distinct_keys": 51,
+      "null_key_rows": 0,
+      "supported_filters": [
+        "benchmark_snapshot_date",
+        "currency",
+        "dataset_id",
+        "manufacturer",
+        "market",
+        "observation_date",
+        "product_id"
+      ],
+      "currency_market_rules": "Use recorded market/currency and keep them in grouping keys. Blank index currency is nonmonetary.",
+      "methodology": "Latest priced in-stock Pricify low and unique full-name CPU Mark match after case folding and outer trimming.",
+      "intended_use": "Power BI CPU performance and captured retail value",
+      "known_limitations": "Manufacturer comes from Pricify. Scores are from February 2024. Pricing dates vary by CPU. Results describe matched products only.",
+      "grain_check_seconds": 0.351,
+      "case_insensitive_duplicate_keys": 0
+    },
+    "rpt_cpu_benchmark_coverage": {
+      "purpose": "Disclose the coverage and vintage of the CPU exact-match comparison",
+      "grain": "One Pricify priced CPU scope per source/market/currency for the fixed CPU Mark reference",
+      "columns": [
+        {
+          "name": "dataset_id",
+          "data_type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "market",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "data_type": "varchar(24)",
+          "nullable": false
+        },
+        {
+          "name": "category",
+          "data_type": "varchar(3)",
+          "nullable": false
+        },
+        {
+          "name": "price_type",
+          "data_type": "varchar(41)",
+          "nullable": false
+        },
+        {
+          "name": "first_price_date",
+          "data_type": "date",
+          "nullable": true
+        },
+        {
+          "name": "last_price_date",
+          "data_type": "date",
+          "nullable": true
+        },
+        {
+          "name": "priced_product_count",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "matched_product_count",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "unmatched_product_count",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "coverage_pct",
+          "data_type": "decimal(26,2)",
+          "nullable": true
+        },
+        {
+          "name": "benchmark_dataset_id",
+          "data_type": "varchar(64)",
+          "nullable": false
+        },
+        {
+          "name": "first_benchmark_snapshot_date",
+          "data_type": "date",
+          "nullable": true
+        },
+        {
+          "name": "last_benchmark_snapshot_date",
+          "data_type": "date",
+          "nullable": true
+        },
+        {
+          "name": "benchmark_record_count",
+          "data_type": "bigint",
+          "nullable": false
+        }
+      ],
+      "candidate_key": [
+        "dataset_id",
+        "market",
+        "currency"
+      ],
+      "row_count": 1,
+      "distinct_keys": 1,
+      "null_key_rows": 0,
+      "supported_filters": [
+        "category",
+        "currency",
+        "dataset_id",
+        "market"
+      ],
+      "currency_market_rules": "Use recorded market/currency and keep them in grouping keys. Blank index currency is nonmonetary.",
+      "methodology": "All eligible latest Pricify CPU lows compared with the same unique exact matches as rpt_cpu_performance_value.",
+      "intended_use": "Power BI benchmark coverage KPI and vintage annotation",
+      "known_limitations": "Coverage is stored as percentage points (32.90 means 32.90%). Unmatched includes ambiguous names. Match coverage is not market coverage.",
+      "grain_check_seconds": 0.169,
+      "case_insensitive_duplicate_keys": 0
+    }
+  }
+}

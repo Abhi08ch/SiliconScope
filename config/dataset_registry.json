@@ -1,0 +1,1103 @@
+{
+  "analytical_window": [
+    "2021-01-01",
+    "2026-11-30"
+  ],
+  "eligibility_policy": "Use observed dates in the inclusive window for price analysis. Preserve original market, currency and methodology. Use undated benchmarks as reference only.",
+  "datasets": [
+    {
+      "dataset_id": "memory_prices",
+      "dataset_name": "memory-prices",
+      "relative_file_path": "data/raw/memory-prices.csv",
+      "source_name": "Multiple, identified in source column",
+      "source_url": "https://dam.stanford.edu/memory-prices.html",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "RAM",
+        "SSD",
+        "HDD",
+        "HBM"
+      ],
+      "market": "unknown",
+      "currency": "USD for monetary metrics",
+      "dataset_role": "historical price and contextual metrics",
+      "observation_granularity": "series/source/date",
+      "price_type": "price per capacity and contextual metrics",
+      "date_fields": [
+        "date"
+      ],
+      "price_fields": [
+        "value",
+        "unit_price_usd"
+      ],
+      "candidate_business_keys": [
+        "date",
+        "category",
+        "series",
+        "metric",
+        "unit",
+        "source"
+      ],
+      "analytical_eligibility_rules": [
+        "Use mapped consumer series with usd_per_gb and USD/GB."
+      ],
+      "known_limitations": [
+        "Coverage and methodology vary across series."
+      ],
+      "processing_status": "consumer subset cleaned",
+      "expected_columns": [
+        "date",
+        "category",
+        "series",
+        "metric",
+        "value",
+        "unit",
+        "source",
+        "n_samples",
+        "representative",
+        "notes",
+        "capacity_gb",
+        "unit_price_usd",
+        "generation"
+      ],
+      "attribution_basis": "User-provided source attribution; redistribution rights unverified."
+    },
+    {
+      "dataset_id": "logicalincrements_history_2013_to_2024",
+      "dataset_name": "logicalincrements_history_2013_to_2024",
+      "relative_file_path": "data/raw/logicalincrements_history_2013_to_2024.csv",
+      "source_name": "Logical Increments",
+      "source_url": "https://ryanagibson.com/extra/historical-pc-build-data/",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "CPU",
+        "GPU",
+        "RAM",
+        "PC-build"
+      ],
+      "market": "unknown",
+      "currency": "unknown",
+      "dataset_role": "build recommendations",
+      "observation_granularity": "snapshot and tier",
+      "price_type": "recommended PC-build component prices",
+      "date_fields": [
+        "field 1 on dated marker"
+      ],
+      "price_fields": [
+        "graphics",
+        "cpu",
+        "motherboard",
+        "ram",
+        "total"
+      ],
+      "candidate_business_keys": [
+        "snapshot date",
+        "tier"
+      ],
+      "analytical_eligibility_rules": [
+        "Associate tier rows with preceding valid snapshot."
+      ],
+      "known_limitations": [
+        "Contains empty records and failed snapshot markers."
+      ],
+      "processing_status": "registered",
+      "expected_structure": {
+        "kind": "dated_headerless_csv",
+        "marker_labels": [
+          "Tier",
+          "Graphics",
+          "CPU",
+          "Motherboard",
+          "RAM",
+          "Total"
+        ]
+      },
+      "attribution_basis": "User-provided source attribution; redistribution rights unverified."
+    },
+    {
+      "dataset_id": "gpu_price_observations",
+      "dataset_name": "gpu-price-observations",
+      "relative_file_path": "data/raw/gpu/gpu-price-observations.csv",
+      "source_name": "unknown",
+      "source_url": "unverified",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "GPU"
+      ],
+      "market": "unknown",
+      "currency": "USD",
+      "dataset_role": "listing observations",
+      "observation_granularity": "seller listing and capture date",
+      "price_type": "retail asking price and reference MSRP",
+      "date_fields": [
+        "capture_date_utc"
+      ],
+      "price_fields": [
+        "price_usd",
+        "msrp_usd"
+      ],
+      "candidate_business_keys": [
+        "capture_date_utc",
+        "product_id",
+        "seller",
+        "title"
+      ],
+      "analytical_eligibility_rules": [
+        "Consider verification_status and distinguish offer from reference MSRP."
+      ],
+      "known_limitations": [
+        "Discovery-only listings occur."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "capture_date_utc",
+        "product_id",
+        "product_label",
+        "vram_gb",
+        "msrp_usd",
+        "msrp_source",
+        "title",
+        "seller",
+        "price_usd",
+        "premium_pct",
+        "verification_status"
+      ]
+    },
+    {
+      "dataset_id": "cpumark_20240222",
+      "dataset_name": "cpumark_20240222",
+      "relative_file_path": "data/raw/cpu/cpumark_20240222.csv",
+      "source_name": "unknown",
+      "source_url": "unverified",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "CPU"
+      ],
+      "market": "unknown",
+      "currency": "not applicable",
+      "dataset_role": "benchmark reference",
+      "observation_granularity": "model snapshot",
+      "price_type": "benchmark score",
+      "date_fields": [],
+      "price_fields": [],
+      "candidate_business_keys": [
+        "CPU Name"
+      ],
+      "analytical_eligibility_rules": [
+        "Use for performance context only."
+      ],
+      "known_limitations": [
+        "Snapshot date appears in filename only."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "CPU Name",
+        "CPU Mark"
+      ]
+    },
+    {
+      "dataset_id": "gpumark_20240222",
+      "dataset_name": "gpumark_20240222",
+      "relative_file_path": "data/raw/gpu/gpumark_20240222.csv",
+      "source_name": "unknown",
+      "source_url": "unverified",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "GPU"
+      ],
+      "market": "unknown",
+      "currency": "not applicable",
+      "dataset_role": "benchmark reference",
+      "observation_granularity": "model snapshot",
+      "price_type": "benchmark score",
+      "date_fields": [],
+      "price_fields": [],
+      "candidate_business_keys": [
+        "Videocard Name"
+      ],
+      "analytical_eligibility_rules": [
+        "Use for performance context only."
+      ],
+      "known_limitations": [
+        "Snapshot date appears in filename only."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "Videocard Name",
+        "Passmark G3D Mark"
+      ]
+    },
+    {
+      "dataset_id": "ratiodb_ram_price_history_type_2026_12_04",
+      "dataset_name": "ratiodb-ram-price-history-type-2026-12-04",
+      "relative_file_path": "data/raw/ram/ratiodb-ram-price-history-type-2026-12-04.csv",
+      "source_name": "RatioDB (filename)",
+      "source_url": "https://ratiodb.com/price-history/",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "RAM"
+      ],
+      "market": "unknown",
+      "currency": "unknown",
+      "dataset_role": "type-level price history",
+      "observation_granularity": "date and hardware type (wide)",
+      "price_type": "aggregate price per capacity",
+      "date_fields": [
+        "Date"
+      ],
+      "price_fields": [
+        "DDR5 ($/GB)",
+        "DDR4 ($/GB)"
+      ],
+      "candidate_business_keys": [
+        "Date"
+      ],
+      "analytical_eligibility_rules": [
+        "Keep type and capacity denominator ($/GB or $/TB)."
+      ],
+      "known_limitations": [
+        "Dollar sign alone does not identify currency. Aggregation estimator unverified."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "Date",
+        "DDR5 ($/GB)",
+        "DDR4 ($/GB)"
+      ],
+      "attribution_basis": "User-provided source attribution; redistribution rights unverified."
+    },
+    {
+      "dataset_id": "ratiodb_ssd_price_history_type_2026_12_04",
+      "dataset_name": "ratiodb-ssd-price-history-type-2026-12-04",
+      "relative_file_path": "data/raw/ssd/ratiodb-ssd-price-history-type-2026-12-04.csv",
+      "source_name": "RatioDB (filename)",
+      "source_url": "https://ratiodb.com/price-history/",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "SSD"
+      ],
+      "market": "unknown",
+      "currency": "unknown",
+      "dataset_role": "type-level price history",
+      "observation_granularity": "date and hardware type (wide)",
+      "price_type": "aggregate price per capacity",
+      "date_fields": [
+        "Date"
+      ],
+      "price_fields": [
+        "NVMe SSD ($/TB)",
+        "SATA SSD ($/TB)",
+        "External SSD ($/TB)"
+      ],
+      "candidate_business_keys": [
+        "Date"
+      ],
+      "analytical_eligibility_rules": [
+        "Keep type and capacity denominator ($/GB or $/TB)."
+      ],
+      "known_limitations": [
+        "Dollar sign alone does not identify currency. Aggregation estimator unverified."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "Date",
+        "NVMe SSD ($/TB)",
+        "SATA SSD ($/TB)",
+        "External SSD ($/TB)"
+      ],
+      "attribution_basis": "User-provided source attribution; redistribution rights unverified."
+    },
+    {
+      "dataset_id": "gpu_26_years",
+      "dataset_name": "GPU-26-Years",
+      "relative_file_path": "data/raw/gpu/GPU-26-Years.csv",
+      "source_name": "unknown",
+      "source_url": "https://github.com/TodorPapazov/GPU-History",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "GPU"
+      ],
+      "market": "unknown",
+      "currency": "USD",
+      "dataset_role": "launch reference",
+      "observation_granularity": "GPU release",
+      "price_type": "launch MSRP",
+      "date_fields": [
+        "Released_Year",
+        "Released_Month"
+      ],
+      "price_fields": [
+        "MSRP_USD"
+      ],
+      "candidate_business_keys": [
+        "Manufacturer",
+        "OEM",
+        "GPU_Name",
+        "Released_Year",
+        "Released_Month"
+      ],
+      "analytical_eligibility_rules": [
+        "Use launch dates for MSRP."
+      ],
+      "known_limitations": [
+        "Stock_Price and Stock_Date concern a separate measure."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "Released_Year",
+        "Released_Month",
+        "Manufacturer",
+        "OEM",
+        "MSRP_USD",
+        "GPU_Name",
+        "Architecture",
+        "Codename",
+        "Memory_GB",
+        "Memory_Type",
+        "Memory_Bus_Width",
+        "Memory_Bandwidth_GBs",
+        "Base_Clock_MHz",
+        "Boost_Clock_MHz",
+        "CUDA_Cores",
+        "Stream_Processors",
+        "Tensor_Cores",
+        "RT_Cores",
+        "TMUs",
+        "ROPs",
+        "TDP_W",
+        "Process_nm",
+        "Transistors_M",
+        "Die_Size_mm2",
+        "TFLOPS_FP32",
+        "PCIe",
+        "Stock_Price",
+        "Stock_Date",
+        "Notes"
+      ],
+      "attribution_basis": "User-provided source attribution; redistribution rights unverified."
+    },
+    {
+      "dataset_id": "gpu_time_series",
+      "dataset_name": "gpu_time_series",
+      "relative_file_path": "data/raw/gpu/gpu_time_series.csv",
+      "source_name": "eBay (column label)",
+      "source_url": "https://github.com/buttke/ebay-2021-2023-gpu-prices",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "GPU"
+      ],
+      "market": "unknown",
+      "currency": "unknown",
+      "dataset_role": "resale market history",
+      "observation_granularity": "GPU model and month",
+      "price_type": "eBay sold-price statistic",
+      "date_fields": [
+        "Month"
+      ],
+      "price_fields": [
+        "eBay Price"
+      ],
+      "candidate_business_keys": [
+        "GPU",
+        "Month"
+      ],
+      "analytical_eligibility_rules": [
+        "Preserve monthly sold-price statistic and QTY Sold."
+      ],
+      "known_limitations": [
+        "Estimator, currency code and seller geography unverified."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "GPU",
+        "eBay Price",
+        "QTY Sold",
+        "Month"
+      ],
+      "attribution_basis": "User-provided source attribution; redistribution rights unverified."
+    },
+    {
+      "dataset_id": "gpu_deals_main",
+      "dataset_name": "gpu-deals-main",
+      "relative_file_path": "data/raw/gpu/gpu-deals-main.zip",
+      "source_name": "HardwareDeals.co",
+      "source_url": "https://hardwaredeals.co/gpu/",
+      "license": "MIT (archive LICENSE, software and documentation)",
+      "redistribution_status": "unverified",
+      "file_format": "zip",
+      "hardware_categories": [
+        "GPU"
+      ],
+      "market": "unknown",
+      "currency": "record-specific (USD observed)",
+      "dataset_role": "listing snapshots",
+      "observation_granularity": "offer in a dated JSON snapshot",
+      "price_type": "retail and marketplace asking prices",
+      "date_fields": [
+        "historical member filename"
+      ],
+      "price_fields": [
+        "price",
+        "$/gb"
+      ],
+      "candidate_business_keys": [
+        "snapshot",
+        "link",
+        "condition"
+      ],
+      "analytical_eligibility_rules": [
+        "Use dated snapshots and retain record currency, source and condition."
+      ],
+      "known_limitations": [
+        "Current snapshot can overlap history. Repeated listings and bundles occur."
+      ],
+      "processing_status": "registered",
+      "expected_structure": {
+        "kind": "zip",
+        "required_members": [
+          "gpu-deals-main/LICENSE",
+          "gpu-deals-main/README.md",
+          "gpu-deals-main/current-gpu-deals.json"
+        ],
+        "snapshot_pattern": "gpu-deals-main/historical-gpu-deals-data/GPU-????-??-??.json",
+        "sample_record_fields": [
+          "title",
+          "price",
+          "currency",
+          "link",
+          "condition",
+          "source"
+        ]
+      }
+    },
+    {
+      "dataset_id": "cpu_intel",
+      "dataset_name": "cpu_intel",
+      "relative_file_path": "data/raw/cpu/cpu_intel.csv",
+      "source_name": "PriceDrift",
+      "source_url": "https://pricedrift.com.au/",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "CPU"
+      ],
+      "market": "Australia",
+      "currency": "AUD",
+      "dataset_role": "retail listing history",
+      "observation_granularity": "product, retailer and observation date",
+      "price_type": "retail asking price",
+      "date_fields": [
+        "observed_at"
+      ],
+      "price_fields": [
+        "price_aud"
+      ],
+      "candidate_business_keys": [
+        "product_id",
+        "observed_at",
+        "retailer",
+        "condition",
+        "source_url"
+      ],
+      "analytical_eligibility_rules": [
+        "Retain counted, condition, availability and original AUD values."
+      ],
+      "known_limitations": [
+        "Date representations vary across exports. Candidate keys require later profiling."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "product_id",
+        "brand",
+        "product",
+        "capacity",
+        "capacity_gb",
+        "condition",
+        "price_aud",
+        "observed_at",
+        "retailer",
+        "availability",
+        "counted",
+        "source_url"
+      ],
+      "headline_rule": "User-provided, pending provenance verification: counted=no is excluded from source headline pricing statistics. Preserve counted, condition and availability.",
+      "attribution_basis": "User-provided source attribution; redistribution rights unverified."
+    },
+    {
+      "dataset_id": "cpu_amd",
+      "dataset_name": "cpu_amd",
+      "relative_file_path": "data/raw/cpu/cpu_amd.csv",
+      "source_name": "PriceDrift",
+      "source_url": "https://pricedrift.com.au/",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "CPU"
+      ],
+      "market": "Australia",
+      "currency": "AUD",
+      "dataset_role": "retail listing history",
+      "observation_granularity": "product, retailer and observation date",
+      "price_type": "retail asking price",
+      "date_fields": [
+        "observed_at"
+      ],
+      "price_fields": [
+        "price_aud"
+      ],
+      "candidate_business_keys": [
+        "product_id",
+        "observed_at",
+        "retailer",
+        "condition",
+        "source_url"
+      ],
+      "analytical_eligibility_rules": [
+        "Retain counted, condition, availability and original AUD values."
+      ],
+      "known_limitations": [
+        "Date representations vary across exports. Candidate keys require later profiling."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "product_id",
+        "brand",
+        "product",
+        "capacity",
+        "capacity_gb",
+        "condition",
+        "price_aud",
+        "observed_at",
+        "retailer",
+        "availability",
+        "counted",
+        "source_url"
+      ],
+      "headline_rule": "User-provided, pending provenance verification: counted=no is excluded from source headline pricing statistics. Preserve counted, condition and availability.",
+      "attribution_basis": "User-provided source attribution; redistribution rights unverified."
+    },
+    {
+      "dataset_id": "gpu_nvidia",
+      "dataset_name": "gpu_nvidia",
+      "relative_file_path": "data/raw/gpu/gpu_nvidia.csv",
+      "source_name": "PriceDrift",
+      "source_url": "https://pricedrift.com.au/",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "GPU"
+      ],
+      "market": "Australia",
+      "currency": "AUD",
+      "dataset_role": "retail listing history",
+      "observation_granularity": "product, retailer and observation date",
+      "price_type": "retail asking price",
+      "date_fields": [
+        "observed_at"
+      ],
+      "price_fields": [
+        "price_aud"
+      ],
+      "candidate_business_keys": [
+        "product_id",
+        "observed_at",
+        "retailer",
+        "condition",
+        "source_url"
+      ],
+      "analytical_eligibility_rules": [
+        "Retain counted, condition, availability and original AUD values."
+      ],
+      "known_limitations": [
+        "Date representations vary across exports. Candidate keys require later profiling."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "product_id",
+        "brand",
+        "product",
+        "capacity",
+        "capacity_gb",
+        "condition",
+        "price_aud",
+        "observed_at",
+        "retailer",
+        "availability",
+        "counted",
+        "source_url"
+      ],
+      "headline_rule": "User-provided, pending provenance verification: counted=no is excluded from source headline pricing statistics. Preserve counted, condition and availability.",
+      "attribution_basis": "User-provided source attribution; redistribution rights unverified."
+    },
+    {
+      "dataset_id": "gpu_amd",
+      "dataset_name": "gpu_amd",
+      "relative_file_path": "data/raw/gpu/gpu_amd.csv",
+      "source_name": "PriceDrift",
+      "source_url": "https://pricedrift.com.au/",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "GPU"
+      ],
+      "market": "Australia",
+      "currency": "AUD",
+      "dataset_role": "retail listing history",
+      "observation_granularity": "product, retailer and observation date",
+      "price_type": "retail asking price",
+      "date_fields": [
+        "observed_at"
+      ],
+      "price_fields": [
+        "price_aud"
+      ],
+      "candidate_business_keys": [
+        "product_id",
+        "observed_at",
+        "retailer",
+        "condition",
+        "source_url"
+      ],
+      "analytical_eligibility_rules": [
+        "Retain counted, condition, availability and original AUD values."
+      ],
+      "known_limitations": [
+        "Date representations vary across exports. Candidate keys require later profiling."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "product_id",
+        "brand",
+        "product",
+        "capacity",
+        "capacity_gb",
+        "condition",
+        "price_aud",
+        "observed_at",
+        "retailer",
+        "availability",
+        "counted",
+        "source_url"
+      ],
+      "headline_rule": "User-provided, pending provenance verification: counted=no is excluded from source headline pricing statistics. Preserve counted, condition and availability.",
+      "attribution_basis": "User-provided source attribution; redistribution rights unverified."
+    },
+    {
+      "dataset_id": "ram_ddr4",
+      "dataset_name": "ram_ddr4",
+      "relative_file_path": "data/raw/ram/ram_ddr4.csv",
+      "source_name": "PriceDrift",
+      "source_url": "https://pricedrift.com.au/",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "RAM"
+      ],
+      "market": "Australia",
+      "currency": "AUD",
+      "dataset_role": "retail listing history",
+      "observation_granularity": "product, retailer and observation date",
+      "price_type": "retail asking price",
+      "date_fields": [
+        "observed_at"
+      ],
+      "price_fields": [
+        "price_aud"
+      ],
+      "candidate_business_keys": [
+        "product_id",
+        "observed_at",
+        "retailer",
+        "condition",
+        "source_url"
+      ],
+      "analytical_eligibility_rules": [
+        "Retain counted, condition, availability and original AUD values."
+      ],
+      "known_limitations": [
+        "Date representations vary across exports. Candidate keys require later profiling."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "product_id",
+        "brand",
+        "product",
+        "capacity",
+        "capacity_gb",
+        "condition",
+        "price_aud",
+        "observed_at",
+        "retailer",
+        "availability",
+        "counted",
+        "source_url"
+      ],
+      "headline_rule": "User-provided, pending provenance verification: counted=no is excluded from source headline pricing statistics. Preserve counted, condition and availability.",
+      "attribution_basis": "User-provided source attribution; redistribution rights unverified."
+    },
+    {
+      "dataset_id": "ram_ddr5",
+      "dataset_name": "ram_ddr5",
+      "relative_file_path": "data/raw/ram/ram_ddr5.csv",
+      "source_name": "PriceDrift",
+      "source_url": "https://pricedrift.com.au/",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "RAM"
+      ],
+      "market": "Australia",
+      "currency": "AUD",
+      "dataset_role": "retail listing history",
+      "observation_granularity": "product, retailer and observation date",
+      "price_type": "retail asking price",
+      "date_fields": [
+        "observed_at"
+      ],
+      "price_fields": [
+        "price_aud"
+      ],
+      "candidate_business_keys": [
+        "product_id",
+        "observed_at",
+        "retailer",
+        "condition",
+        "source_url"
+      ],
+      "analytical_eligibility_rules": [
+        "Retain counted, condition, availability and original AUD values."
+      ],
+      "known_limitations": [
+        "Date representations vary across exports. Candidate keys require later profiling."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "product_id",
+        "brand",
+        "product",
+        "capacity",
+        "capacity_gb",
+        "condition",
+        "price_aud",
+        "observed_at",
+        "retailer",
+        "availability",
+        "counted",
+        "source_url"
+      ],
+      "headline_rule": "User-provided, pending provenance verification: counted=no is excluded from source headline pricing statistics. Preserve counted, condition and availability.",
+      "attribution_basis": "User-provided source attribution; redistribution rights unverified."
+    },
+    {
+      "dataset_id": "storage_ssd",
+      "dataset_name": "storage_ssd",
+      "relative_file_path": "data/raw/ssd/storage_ssd.csv",
+      "source_name": "PriceDrift",
+      "source_url": "https://pricedrift.com.au/",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "SSD"
+      ],
+      "market": "Australia",
+      "currency": "AUD",
+      "dataset_role": "retail listing history",
+      "observation_granularity": "product, retailer and observation date",
+      "price_type": "retail asking price",
+      "date_fields": [
+        "observed_at"
+      ],
+      "price_fields": [
+        "price_aud"
+      ],
+      "candidate_business_keys": [
+        "product_id",
+        "observed_at",
+        "retailer",
+        "condition",
+        "source_url"
+      ],
+      "analytical_eligibility_rules": [
+        "Retain counted, condition, availability and original AUD values."
+      ],
+      "known_limitations": [
+        "Date representations vary across exports. Candidate keys require later profiling."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "product_id",
+        "brand",
+        "product",
+        "capacity",
+        "capacity_gb",
+        "condition",
+        "price_aud",
+        "observed_at",
+        "retailer",
+        "availability",
+        "counted",
+        "source_url"
+      ],
+      "headline_rule": "User-provided, pending provenance verification: counted=no is excluded from source headline pricing statistics. Preserve counted, condition and availability.",
+      "attribution_basis": "User-provided source attribution; redistribution rights unverified."
+    },
+    {
+      "dataset_id": "memradar_price_index_monthly",
+      "dataset_name": "memradar-price-index-monthly",
+      "relative_file_path": "data/raw/multi_component/memradar-price-index-monthly.csv",
+      "source_name": "MemRadar",
+      "source_url": "https://memradar.com/data/",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "RAM",
+        "SSD"
+      ],
+      "market": "United States",
+      "currency": "USD",
+      "dataset_role": "monthly price levels",
+      "observation_granularity": "segment and month",
+      "price_type": "aggregate median retail price and median price per capacity",
+      "date_fields": [
+        "month"
+      ],
+      "price_fields": [
+        "median_price_usd",
+        "median_usd_per_gb"
+      ],
+      "candidate_business_keys": [
+        "segment",
+        "month"
+      ],
+      "analytical_eligibility_rules": [
+        "Use completed months and retain product_count."
+      ],
+      "known_limitations": [
+        "Survivorship bias in Amazon.com catalog assembled July 2026. Product mix varies by month."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "segment",
+        "month",
+        "median_price_usd",
+        "median_usd_per_gb",
+        "product_count"
+      ],
+      "comment_prefix": "#"
+    },
+    {
+      "dataset_id": "2026_11",
+      "dataset_name": "2026-11",
+      "relative_file_path": "data/raw/market_indices/2026-11.json",
+      "source_name": "MemRadar",
+      "source_url": "https://memradar.com/price-index/2026-11/",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "json",
+      "hardware_categories": [
+        "RAM",
+        "SSD"
+      ],
+      "market": "unknown",
+      "currency": "not applicable",
+      "dataset_role": "market change index",
+      "observation_granularity": "segment and paired months",
+      "price_type": "matched-product year-over-year statistics",
+      "date_fields": [
+        "month",
+        "base_month",
+        "data_cutoff"
+      ],
+      "price_fields": [],
+      "candidate_business_keys": [
+        "segment",
+        "month",
+        "metric_id",
+        "metric_version"
+      ],
+      "analytical_eligibility_rules": [
+        "For each product with at least 20 days of price coverage in both months, we take its median daily price in the month and compare it with its own median daily price in the same month a year earlier; the figure is the median of those per-product changes."
+      ],
+      "known_limitations": [
+        "Segment-level figures only. The paired listings behind them are shown on the source page and are not distributed as a file."
+      ],
+      "processing_status": "registered",
+      "expected_structure": {
+        "kind": "object",
+        "required_keys": [
+          "metric_id",
+          "metric_version",
+          "month",
+          "base_month",
+          "frozen_at",
+          "definition",
+          "source",
+          "contents",
+          "attribution",
+          "corrections",
+          "records"
+        ],
+        "segment_record_fields": [
+          "month",
+          "base_month",
+          "segment",
+          "metric_id",
+          "metric_version",
+          "data_cutoff",
+          "reconstructed",
+          "frozen_at",
+          "generated_commit",
+          "rule",
+          "n",
+          "median",
+          "p25",
+          "p75",
+          "rose_share",
+          "loo_low",
+          "loo_high",
+          "pair_count",
+          "exclusion_counts"
+        ]
+      }
+    },
+    {
+      "dataset_id": "hdd_price_observations",
+      "dataset_name": "hdd-price-observations",
+      "relative_file_path": "data/raw/hdd/hdd-price-observations.csv",
+      "source_name": "unknown",
+      "source_url": "unverified",
+      "license": "unverified",
+      "redistribution_status": "unverified",
+      "file_format": "csv",
+      "hardware_categories": [
+        "HDD"
+      ],
+      "market": "unknown",
+      "currency": "USD",
+      "dataset_role": "HDD listing observations",
+      "observation_granularity": "seller listing per capture date",
+      "price_type": "retail asking price and price per TB",
+      "date_fields": [
+        "capture_date_utc"
+      ],
+      "price_fields": [
+        "price_usd",
+        "usd_per_tb"
+      ],
+      "candidate_business_keys": [
+        "capture_date_utc",
+        "product_id",
+        "seller",
+        "title"
+      ],
+      "analytical_eligibility_rules": [
+        "Retain verification status and capacity basis."
+      ],
+      "known_limitations": [
+        "Includes discovery_only listings."
+      ],
+      "processing_status": "registered",
+      "expected_columns": [
+        "capture_date_utc",
+        "product_id",
+        "product_label",
+        "capacity_tb",
+        "title",
+        "seller",
+        "price_usd",
+        "usd_per_tb",
+        "verification_status"
+      ]
+    },
+    {
+      "dataset_id": "pc_hardware_prices_main",
+      "dataset_name": "pc-hardware-prices-main",
+      "relative_file_path": "data/raw/multi_component/pc-hardware-prices-main.zip",
+      "source_name": "Pricify",
+      "source_url": "https://pricify.ai",
+      "license": "CC BY 4.0",
+      "redistribution_status": "Permitted with attribution, license link and indication of changes",
+      "file_format": "zip",
+      "hardware_categories": [
+        "CPU",
+        "GPU",
+        "RAM",
+        "SSD",
+        "HDD",
+        "motherboard",
+        "PC case",
+        "PSU"
+      ],
+      "market": "United States",
+      "currency": "USD",
+      "dataset_role": "weekly retail price releases and daily indices",
+      "observation_granularity": "site/product/week with daily lows and separate daily indices",
+      "price_type": "retail asking price summaries and derived indices",
+      "date_fields": [
+        "week",
+        "from",
+        "to",
+        "daily.date"
+      ],
+      "price_fields": [
+        "week_open",
+        "week_close",
+        "week_low",
+        "week_high",
+        "typical_price_end",
+        "daily.low",
+        "launch_price"
+      ],
+      "candidate_business_keys": [
+        "site",
+        "week",
+        "product_id"
+      ],
+      "analytical_eligibility_rules": [
+        "Separate product prices, launch prices, indices and forecasts."
+      ],
+      "known_limitations": [
+        "Popular products only. Latest release overlaps dated releases."
+      ],
+      "processing_status": "registered",
+      "expected_structure": {
+        "kind": "zip",
+        "required_members": [
+          "pc-hardware-prices-main/LICENSE",
+          "pc-hardware-prices-main/README.md",
+          "pc-hardware-prices-main/latest/pricify-latest.xlsx",
+          "pc-hardware-prices-main/latest/json/cpu.live.json",
+          "pc-hardware-prices-main/indices/pricify-indices.csv",
+          "pc-hardware-prices-main/quality/coverage.csv",
+          "pc-hardware-prices-main/forecasts/scores.csv"
+        ]
+      }
+    }
+  ]
+}

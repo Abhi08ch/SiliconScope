@@ -1,0 +1,6384 @@
+{
+  "window": [
+    "2021-01-01",
+    "2026-11-30"
+  ],
+  "tables": {
+    "pricedrift_cleaned": {
+      "table_id": "pricedrift_cleaned",
+      "path": "data/processed/staging/pricedrift_cleaned.csv",
+      "source_dataset_ids": [
+        "cpu_amd",
+        "cpu_intel",
+        "gpu_amd",
+        "gpu_nvidia",
+        "ram_ddr4",
+        "ram_ddr5",
+        "storage_ssd"
+      ],
+      "row_count": 39498,
+      "sha256": "2dfe85e6a0ac4fdca9e7c1182ab189bff064f45e6388530b10ea1cc415bb1d2a",
+      "grain": "dataset/product/retailer/condition/archive citation and day",
+      "role": "price_fact",
+      "hardware_categories": [
+        "CPU",
+        "GPU",
+        "RAM",
+        "SSD"
+      ],
+      "markets": [
+        "Australia"
+      ],
+      "currencies": [
+        "AUD"
+      ],
+      "price_types": [],
+      "measurement_units": [
+        "AUD per item; optional AUD/GB by capacity basis"
+      ],
+      "measurement_contract": "AUD per item; optional AUD/GB by capacity basis",
+      "eligibility_fields": [
+        "headline_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 0,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 21090,
+        "headline_eligible": 18858
+      },
+      "dispositions": {
+        "cleaned": 39498
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_date",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "category",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "segment",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "product_id",
+          "sql_type": "VARCHAR(20)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "product_name",
+          "sql_type": "VARCHAR(142)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "brand",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "retailer",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "condition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "capacity_gb",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 10260
+        },
+        {
+          "name": "capacity_basis",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_per_gb",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 10260
+        },
+        {
+          "name": "availability",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_availability",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 26691
+        },
+        {
+          "name": "source_counted",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_url",
+          "sql_type": "VARCHAR(199)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_status",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(52)",
+          "nullable": true,
+          "observed_blanks": 7767
+        }
+      ],
+      "limitations": [
+        "Date representations vary across exports. Candidate keys require later profiling."
+      ],
+      "redistribution_status": {
+        "cpu_amd": "unverified",
+        "cpu_intel": "unverified",
+        "gpu_amd": "unverified",
+        "gpu_nvidia": "unverified",
+        "ram_ddr4": "unverified",
+        "ram_ddr5": "unverified",
+        "storage_ssd": "unverified"
+      }
+    },
+    "pricedrift_quarantine": {
+      "table_id": "pricedrift_quarantine",
+      "path": "data/processed/quarantine/pricedrift_quarantine.csv",
+      "source_dataset_ids": [
+        "cpu_amd",
+        "cpu_intel",
+        "gpu_amd",
+        "gpu_nvidia",
+        "ram_ddr4",
+        "ram_ddr5",
+        "storage_ssd"
+      ],
+      "row_count": 838,
+      "sha256": "67958d18151939b357f4e66ec0dea5accb59a5077ef6185c349600ce74269c66",
+      "grain": "source row or expanded audit record",
+      "role": "quarantine",
+      "hardware_categories": [
+        "CPU",
+        "GPU",
+        "RAM",
+        "SSD"
+      ],
+      "markets": [
+        "Australia"
+      ],
+      "currencies": [
+        "AUD"
+      ],
+      "price_types": [],
+      "measurement_units": [
+        "see source and record grain"
+      ],
+      "measurement_contract": "see source and record grain",
+      "eligibility_fields": [
+        "headline_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 0,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 667
+      },
+      "dispositions": {
+        "unresolved_conflict": 838
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_date",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "category",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "segment",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "product_id",
+          "sql_type": "VARCHAR(20)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "product_name",
+          "sql_type": "VARCHAR(112)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "brand",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "retailer",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "condition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "capacity_gb",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 373
+        },
+        {
+          "name": "capacity_basis",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_per_gb",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 373
+        },
+        {
+          "name": "availability",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_availability",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 49
+        },
+        {
+          "name": "source_counted",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_url",
+          "sql_type": "VARCHAR(161)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(19)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_status",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(71)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Date representations vary across exports. Candidate keys require later profiling."
+      ],
+      "redistribution_status": {
+        "cpu_amd": "unverified",
+        "cpu_intel": "unverified",
+        "gpu_amd": "unverified",
+        "gpu_nvidia": "unverified",
+        "ram_ddr4": "unverified",
+        "ram_ddr5": "unverified",
+        "storage_ssd": "unverified"
+      }
+    },
+    "hardwaredeals_cleaned": {
+      "table_id": "hardwaredeals_cleaned",
+      "path": "data/processed/staging/hardwaredeals_cleaned.csv",
+      "source_dataset_ids": [
+        "gpu_deals_main"
+      ],
+      "row_count": 840661,
+      "sha256": "1cffa14551c9fcc1e142ec13ad0196d797f4f2751ec9f9faef4473020d7e5be1",
+      "grain": "dated snapshot and listing",
+      "role": "price_fact",
+      "hardware_categories": [
+        "GPU"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "price_types": [
+        "marketplace asking price"
+      ],
+      "measurement_units": [
+        "listing currency per offer; reported/calculated per GB of VRAM"
+      ],
+      "measurement_contract": "listing currency per offer; reported/calculated per GB of VRAM",
+      "eligibility_fields": [
+        "headline_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "headline_eligible": 837505,
+        "series_eligible": 0,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 840661
+      },
+      "dispositions": {
+        "cleaned": 840661
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(60)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 840661
+        },
+        {
+          "name": "observation_date",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(38)",
+          "nullable": true,
+          "observed_blanks": 837505
+        },
+        {
+          "name": "title",
+          "sql_type": "VARCHAR(92)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "link",
+          "sql_type": "VARCHAR(55)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "brand",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "chipset",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "condition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_condition",
+          "sql_type": "VARCHAR(43)",
+          "nullable": true,
+          "observed_blanks": 22
+        },
+        {
+          "name": "vram_gb",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_vram_gb",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_price",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "reported_price_per_gb",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_price_per_gb",
+          "sql_type": "VARCHAR(18)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "calculated_price_per_gb",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(24)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Current snapshot can overlap history. Repeated listings and bundles occur."
+      ],
+      "redistribution_status": {
+        "gpu_deals_main": "unverified"
+      }
+    },
+    "hardwaredeals_quarantine": {
+      "table_id": "hardwaredeals_quarantine",
+      "path": "data/processed/quarantine/hardwaredeals_quarantine.csv",
+      "source_dataset_ids": [
+        "gpu_deals_main"
+      ],
+      "row_count": 52,
+      "sha256": "7c80640a42aefca5c2aa5d3afb20c2108380edb43ad18eb86e170096513f9bcd",
+      "grain": "source row or expanded audit record",
+      "role": "quarantine",
+      "hardware_categories": [
+        "GPU"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "price_types": [
+        "marketplace asking price"
+      ],
+      "measurement_units": [
+        "see source and record grain"
+      ],
+      "measurement_contract": "see source and record grain",
+      "eligibility_fields": [
+        "headline_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 0,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 52
+      },
+      "dispositions": {
+        "unresolved_conflict": 52
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(60)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 52
+        },
+        {
+          "name": "observation_date",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(19)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(19)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "title",
+          "sql_type": "VARCHAR(80)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "link",
+          "sql_type": "VARCHAR(55)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "brand",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "chipset",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "condition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_condition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "vram_gb",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_vram_gb",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_price",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "reported_price_per_gb",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_price_per_gb",
+          "sql_type": "VARCHAR(18)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "calculated_price_per_gb",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(24)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Current snapshot can overlap history. Repeated listings and bundles occur."
+      ],
+      "redistribution_status": {
+        "gpu_deals_main": "unverified"
+      }
+    },
+    "pricify_weekly": {
+      "table_id": "pricify_weekly",
+      "path": "data/processed/staging/pricify_weekly.csv",
+      "source_dataset_ids": [
+        "pc_hardware_prices_main"
+      ],
+      "row_count": 5098,
+      "sha256": "5151675135544eb9e641f8c8a5f6c6e6991c6eb091ba9edee262632845eef75a",
+      "grain": "tracker site/product/week",
+      "role": "price_fact",
+      "hardware_categories": [
+        "CPU",
+        "GPU",
+        "HDD",
+        "RAM",
+        "SSD"
+      ],
+      "markets": [
+        "United States"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "price_types": [
+        "weekly retail summary"
+      ],
+      "measurement_units": [
+        "USD retail summary per product"
+      ],
+      "measurement_contract": "USD retail summary per product",
+      "eligibility_fields": [
+        "headline_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "headline_eligible": 4929,
+        "series_eligible": 0,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 5098
+      },
+      "dispositions": {
+        "cleaned": 5098
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(23)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(57)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 5098
+        },
+        {
+          "name": "observation_date",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(100)",
+          "nullable": true,
+          "observed_blanks": 4864
+        },
+        {
+          "name": "site",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week_start",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week_end",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "category",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_category",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "product_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "name",
+          "sql_type": "VARCHAR(94)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "maker",
+          "sql_type": "VARCHAR(20)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "model",
+          "sql_type": "VARCHAR(48)",
+          "nullable": true,
+          "observed_blanks": 541
+        },
+        {
+          "name": "part_number",
+          "sql_type": "VARCHAR(55)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "product_url",
+          "sql_type": "VARCHAR(117)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(21)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week_low",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week_high",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week_open",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week_close",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 169
+        },
+        {
+          "name": "typical_price_end",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 169
+        },
+        {
+          "name": "prev_week_close",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 87
+        },
+        {
+          "name": "change_vs_prev_week_pct",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 234
+        },
+        {
+          "name": "days_in_stock",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "retailers_in_stock_end",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "shops_in_stock_end",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "lowest_store_end",
+          "sql_type": "VARCHAR(28)",
+          "nullable": true,
+          "observed_blanks": 169
+        }
+      ],
+      "limitations": [
+        "Popular products only. Latest release overlaps dated releases."
+      ],
+      "redistribution_status": {
+        "pc_hardware_prices_main": "Permitted with attribution, license link and indication of changes"
+      }
+    },
+    "pricify_launch_reference": {
+      "table_id": "pricify_launch_reference",
+      "path": "data/processed/staging/pricify_launch_reference.csv",
+      "source_dataset_ids": [
+        "pc_hardware_prices_main"
+      ],
+      "row_count": 2266,
+      "sha256": "81bf56ff280e69af8bc997fd11eec5b23a5eb7f4f7f39082d6a726e4d7003fb5",
+      "grain": "tracker site/product/release week",
+      "role": "reference",
+      "hardware_categories": [
+        "CPU",
+        "GPU"
+      ],
+      "markets": [
+        "United States"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "price_types": [
+        "launch reference"
+      ],
+      "measurement_units": [
+        "USD launch price per product"
+      ],
+      "measurement_contract": "USD launch price per product",
+      "eligibility_fields": [
+        "headline_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 0,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 0
+      },
+      "dispositions": {
+        "cleaned": 2266
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(23)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(56)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_date",
+          "sql_type": "DATE",
+          "nullable": true,
+          "observed_blanks": 2266
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 2266
+        },
+        {
+          "name": "site",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week_start",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week_end",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "category",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_category",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "product_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "name",
+          "sql_type": "VARCHAR(94)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "maker",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "model",
+          "sql_type": "VARCHAR(29)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "part_number",
+          "sql_type": "VARCHAR(55)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "product_url",
+          "sql_type": "VARCHAR(117)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "launch_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Popular products only. Latest release overlaps dated releases."
+      ],
+      "redistribution_status": {
+        "pc_hardware_prices_main": "Permitted with attribution, license link and indication of changes"
+      }
+    },
+    "pricify_daily": {
+      "table_id": "pricify_daily",
+      "path": "data/processed/staging/pricify_daily.csv",
+      "source_dataset_ids": [
+        "pc_hardware_prices_main"
+      ],
+      "row_count": 33404,
+      "sha256": "7bb785bfa5d8a4394f70216ae7668ba3c486716600a360ddb5c450ca25627121",
+      "grain": "Pricify product/day/currency",
+      "role": "price_fact",
+      "hardware_categories": [
+        "CPU",
+        "GPU",
+        "HDD",
+        "RAM",
+        "SSD"
+      ],
+      "markets": [
+        "United States"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "price_types": [
+        "daily retail low"
+      ],
+      "measurement_units": [
+        "USD per product, daily lowest offer"
+      ],
+      "measurement_contract": "USD per product, daily lowest offer",
+      "eligibility_fields": [
+        "headline_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "headline_eligible": 32546,
+        "series_eligible": 0,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 33404
+      },
+      "dispositions": {
+        "cleaned": 33404
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [
+        [
+          "category",
+          "product_id",
+          "observation_date",
+          "currency"
+        ]
+      ],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(23)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(57)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_date",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 32546
+        },
+        {
+          "name": "site",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week_start",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week_end",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "category",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_category",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "product_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "name",
+          "sql_type": "VARCHAR(94)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "maker",
+          "sql_type": "VARCHAR(20)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "model",
+          "sql_type": "VARCHAR(48)",
+          "nullable": true,
+          "observed_blanks": 3787
+        },
+        {
+          "name": "part_number",
+          "sql_type": "VARCHAR(55)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "product_url",
+          "sql_type": "VARCHAR(117)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 858
+        },
+        {
+          "name": "retailer",
+          "sql_type": "VARCHAR(28)",
+          "nullable": true,
+          "observed_blanks": 858
+        },
+        {
+          "name": "retailers_in_stock",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "shops_in_stock",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Popular products only. Latest release overlaps dated releases."
+      ],
+      "redistribution_status": {
+        "pc_hardware_prices_main": "Permitted with attribution, license link and indication of changes"
+      }
+    },
+    "pricify_indices": {
+      "table_id": "pricify_indices",
+      "path": "data/processed/staging/pricify_indices.csv",
+      "source_dataset_ids": [
+        "pc_hardware_prices_main"
+      ],
+      "row_count": 420,
+      "sha256": "6e57cb4cb45908b409d010fe70c94ffe791d0a41f43f71057945a238ae52e4ca",
+      "grain": "index/day/unit",
+      "role": "index",
+      "hardware_categories": [
+        "CPU",
+        "GPU",
+        "HDD",
+        "PC case",
+        "PSU",
+        "RAM",
+        "SSD",
+        "motherboard"
+      ],
+      "markets": [
+        "United States"
+      ],
+      "currencies": [
+        "USD",
+        "not applicable"
+      ],
+      "price_types": [
+        "published index"
+      ],
+      "measurement_units": [
+        "$/GB",
+        "$/TB",
+        "% over launch price"
+      ],
+      "measurement_contract": "chained index level or source-defined unit",
+      "eligibility_fields": [
+        "headline_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 0,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 420
+      },
+      "dispositions": {
+        "cleaned": 420
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(23)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(51)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_date",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 240
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 180
+        },
+        {
+          "name": "index",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "name",
+          "sql_type": "VARCHAR(32)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "unit",
+          "sql_type": "VARCHAR(19)",
+          "nullable": true,
+          "observed_blanks": 120
+        },
+        {
+          "name": "chained_value",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 60
+        },
+        {
+          "name": "level",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 120
+        },
+        {
+          "name": "measured",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Popular products only. Latest release overlaps dated releases."
+      ],
+      "redistribution_status": {
+        "pc_hardware_prices_main": "Permitted with attribution, license link and indication of changes"
+      }
+    },
+    "pricify_quarantine": {
+      "table_id": "pricify_quarantine",
+      "path": "data/processed/quarantine/pricify_quarantine.csv",
+      "source_dataset_ids": [
+        "pc_hardware_prices_main"
+      ],
+      "row_count": 3682,
+      "sha256": "7efb0b821c5dfd421ab1a8a67b41d783bfae7f8579fd275a21b51c88fa616bd7",
+      "grain": "source row or expanded audit record",
+      "role": "quarantine",
+      "hardware_categories": [
+        "GPU",
+        "out_of_scope"
+      ],
+      "markets": [
+        "United States"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "price_types": [
+        "daily retail low",
+        "weekly retail summary"
+      ],
+      "measurement_units": [
+        "see source and record grain"
+      ],
+      "measurement_contract": "see source and record grain",
+      "eligibility_fields": [
+        "headline_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 0,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 3682
+      },
+      "dispositions": {
+        "out_of_scope": 1400,
+        "equivalent_repeat": 2282
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(23)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(65)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 1400
+        },
+        {
+          "name": "observation_date",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(17)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(55)",
+          "nullable": true,
+          "observed_blanks": 1399
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_record_json",
+          "sql_type": "TEXT",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "site",
+          "sql_type": "VARCHAR(17)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week_start",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week_end",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "category",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_category",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "product_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "name",
+          "sql_type": "VARCHAR(94)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "maker",
+          "sql_type": "VARCHAR(18)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "model",
+          "sql_type": "VARCHAR(48)",
+          "nullable": true,
+          "observed_blanks": 309
+        },
+        {
+          "name": "part_number",
+          "sql_type": "VARCHAR(45)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "product_url",
+          "sql_type": "VARCHAR(144)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(21)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "week_low",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 2282
+        },
+        {
+          "name": "week_high",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 2282
+        },
+        {
+          "name": "week_open",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 2282
+        },
+        {
+          "name": "week_close",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 2282
+        },
+        {
+          "name": "typical_price_end",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 2282
+        },
+        {
+          "name": "prev_week_close",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 2283
+        },
+        {
+          "name": "change_vs_prev_week_pct",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 2283
+        },
+        {
+          "name": "days_in_stock",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": true,
+          "observed_blanks": 2282
+        },
+        {
+          "name": "retailers_in_stock_end",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": true,
+          "observed_blanks": 2282
+        },
+        {
+          "name": "shops_in_stock_end",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": true,
+          "observed_blanks": 2282
+        },
+        {
+          "name": "lowest_store_end",
+          "sql_type": "VARCHAR(28)",
+          "nullable": true,
+          "observed_blanks": 2282
+        },
+        {
+          "name": "price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 1515
+        },
+        {
+          "name": "retailer",
+          "sql_type": "VARCHAR(28)",
+          "nullable": true,
+          "observed_blanks": 1515
+        },
+        {
+          "name": "retailers_in_stock",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": true,
+          "observed_blanks": 1400
+        },
+        {
+          "name": "shops_in_stock",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": true,
+          "observed_blanks": 1400
+        },
+        {
+          "name": "launch_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 3682
+        },
+        {
+          "name": "index",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 3682
+        },
+        {
+          "name": "unit",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 3682
+        },
+        {
+          "name": "chained_value",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 3682
+        },
+        {
+          "name": "level",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 3682
+        },
+        {
+          "name": "measured",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": true,
+          "observed_blanks": 3682
+        }
+      ],
+      "limitations": [
+        "Popular products only. Latest release overlaps dated releases."
+      ],
+      "redistribution_status": {
+        "pc_hardware_prices_main": "Permitted with attribution, license link and indication of changes"
+      }
+    },
+    "memory_prices_review": {
+      "table_id": "memory_prices_review",
+      "path": "data/processed/quarantine/batch3_memory_prices_review.csv",
+      "source_dataset_ids": [
+        "memory_prices"
+      ],
+      "row_count": 639,
+      "sha256": "a913f0933f742fb5cfb9362929561a6d02211bca354ca2d625a64882e24cbe1e",
+      "grain": "source row or expanded audit record",
+      "role": "audit_review",
+      "hardware_categories": [
+        "HBM",
+        "HDD",
+        "RAM",
+        "SSD"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "price_types": [
+        "price per capacity and contextual metrics"
+      ],
+      "measurement_units": [
+        "USD/GB"
+      ],
+      "measurement_contract": "see source and record grain",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 0,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 0
+      },
+      "dispositions": {
+        "excluded": 639
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 639
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 639
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(26)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(37)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(43)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(24)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(61)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 639
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(41)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_date",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_category",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_series",
+          "sql_type": "VARCHAR(26)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_metric",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_value",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_unit",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_source",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_n_samples",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 4
+        },
+        {
+          "name": "source_representative",
+          "sql_type": "VARCHAR(90)",
+          "nullable": true,
+          "observed_blanks": 12
+        },
+        {
+          "name": "source_notes",
+          "sql_type": "VARCHAR(89)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_capacity_gb",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 4
+        },
+        {
+          "name": "source_unit_price_usd",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 4
+        },
+        {
+          "name": "source_generation",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 132
+        }
+      ],
+      "limitations": [
+        "Coverage and methodology vary across series."
+      ],
+      "redistribution_status": {
+        "memory_prices": "unverified"
+      }
+    },
+    "stanford_memory_consumer": {
+      "table_id": "stanford_memory_consumer",
+      "path": "data/processed/staging/batch3_stanford_memory_consumer.csv",
+      "source_dataset_ids": [
+        "memory_prices"
+      ],
+      "row_count": 277,
+      "sha256": "02e5101d2e0526f3d8f843cca3f93f0ab45b54d48b82869b7f423c944f567591",
+      "grain": "category/series/methodology/date",
+      "role": "price_fact",
+      "hardware_categories": [
+        "HDD",
+        "RAM",
+        "SSD"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "price_types": [
+        "price per capacity and contextual metrics"
+      ],
+      "measurement_units": [
+        "USD/GB"
+      ],
+      "measurement_contract": "USD/GB",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "headline_eligible": 277,
+        "series_eligible": 277,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 277
+      },
+      "dispositions": {
+        "cleaned": 277
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 277
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 277
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(26)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(37)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(43)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(24)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 277
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "category",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(41)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_date",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_category",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_series",
+          "sql_type": "VARCHAR(26)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_metric",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_value",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_unit",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_source",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_n_samples",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_representative",
+          "sql_type": "VARCHAR(90)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_notes",
+          "sql_type": "VARCHAR(89)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_capacity_gb",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_unit_price_usd",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_generation",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 10
+        }
+      ],
+      "limitations": [
+        "Coverage and methodology vary across series."
+      ],
+      "redistribution_status": {
+        "memory_prices": "unverified"
+      }
+    },
+    "stanford_memory_context": {
+      "table_id": "stanford_memory_context",
+      "path": "data/processed/staging/batch3_stanford_memory_context.csv",
+      "source_dataset_ids": [
+        "memory_prices"
+      ],
+      "row_count": 74,
+      "sha256": "905564151297f65c9a324e3fe0a54438e3d353e23e1c5ff173d4e8891508e632",
+      "grain": "HBM series/source/metric/date",
+      "role": "context",
+      "hardware_categories": [
+        "HBM"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "USD",
+        "not applicable"
+      ],
+      "price_types": [
+        "HBM contextual metric (percent_share)",
+        "HBM contextual metric (usd_billion)",
+        "HBM contextual metric (usd_per_gb)",
+        "HBM contextual metric (usd_per_tbps)"
+      ],
+      "measurement_units": [
+        "% of component cost",
+        "USD billion",
+        "USD per TB/s",
+        "USD/GB"
+      ],
+      "measurement_contract": "per-row original USD, bandwidth, or percent basis",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 0,
+        "reference_eligible": 74,
+        "quantity_eligible": 0,
+        "in_analytical_window": 74
+      },
+      "dispositions": {
+        "cleaned": 74
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 74
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 74
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(26)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(37)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(43)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(23)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(26)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 74
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(19)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(37)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_date",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_category",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_series",
+          "sql_type": "VARCHAR(20)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_metric",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_value",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_unit",
+          "sql_type": "VARCHAR(19)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_source",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_n_samples",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 64
+        },
+        {
+          "name": "source_representative",
+          "sql_type": "VARCHAR(39)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_notes",
+          "sql_type": "VARCHAR(88)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_capacity_gb",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 74
+        },
+        {
+          "name": "source_unit_price_usd",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 74
+        },
+        {
+          "name": "source_generation",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 64
+        }
+      ],
+      "limitations": [
+        "Coverage and methodology vary across series."
+      ],
+      "redistribution_status": {
+        "memory_prices": "unverified"
+      }
+    },
+    "logicalincrements_history_2013_to_2024_review": {
+      "table_id": "logicalincrements_history_2013_to_2024_review",
+      "path": "data/processed/quarantine/batch3_logicalincrements_history_2013_to_2024_review.csv",
+      "source_dataset_ids": [
+        "logicalincrements_history_2013_to_2024"
+      ],
+      "row_count": 91,
+      "sha256": "3caf5dbc944a2f1e43a2995dd506777b3385670b3656768cfd87fba98e9f6374",
+      "grain": "source row or expanded audit record",
+      "role": "audit_review",
+      "hardware_categories": [
+        "CPU",
+        "GPU",
+        "PC-build",
+        "RAM"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "unknown"
+      ],
+      "price_types": [
+        "recommended PC-build component prices"
+      ],
+      "measurement_units": [
+        "see source and record grain"
+      ],
+      "measurement_contract": "see source and record grain",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 0,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 14
+      },
+      "dispositions": {
+        "excluded": 91
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(38)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 91
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 91
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(51)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(18)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(55)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(24)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": true,
+          "observed_blanks": 45
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(39)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 91
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(37)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_raw_csv",
+          "sql_type": "VARCHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Contains empty records and failed snapshot markers."
+      ],
+      "redistribution_status": {
+        "logicalincrements_history_2013_to_2024": "unverified"
+      }
+    },
+    "logicalincrements_builds": {
+      "table_id": "logicalincrements_builds",
+      "path": "data/processed/staging/batch3_logicalincrements_builds.csv",
+      "source_dataset_ids": [
+        "logicalincrements_history_2013_to_2024"
+      ],
+      "row_count": 420,
+      "sha256": "0b03710551c1ebca45ac9937cab5376b453301df40f67769ff7b178cd13452ae",
+      "grain": "snapshot date/build tier",
+      "role": "recommendation",
+      "hardware_categories": [
+        "CPU",
+        "GPU",
+        "PC-build",
+        "RAM"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "unknown"
+      ],
+      "price_types": [
+        "recommended PC-build component prices"
+      ],
+      "measurement_units": [
+        "source dollars per build or component"
+      ],
+      "measurement_contract": "unverified source dollars per build or component",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 140,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 140
+      },
+      "dispositions": {
+        "cleaned": 420
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(38)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 420
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 420
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(51)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(18)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(55)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(24)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(51)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 420
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "tier",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(37)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "total_minus_listed_components",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 22
+        },
+        {
+          "name": "gpu_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 22
+        },
+        {
+          "name": "gpu_description",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "cpu_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "cpu_description",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "motherboard_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "motherboard_description",
+          "sql_type": "VARCHAR(24)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "ram_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "ram_description",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "total_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(37)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_raw_csv",
+          "sql_type": "VARCHAR(106)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Contains empty records and failed snapshot markers."
+      ],
+      "redistribution_status": {
+        "logicalincrements_history_2013_to_2024": "unverified"
+      }
+    },
+    "gpu_asking_prices": {
+      "table_id": "gpu_asking_prices",
+      "path": "data/processed/staging/batch3_gpu_asking_prices.csv",
+      "source_dataset_ids": [
+        "gpu_price_observations"
+      ],
+      "row_count": 228,
+      "sha256": "069ac228de529fe85f6a6b5f4245b2a6e77a287f125a2373562019cb83d69667",
+      "grain": "listing/product/seller/capture day",
+      "role": "price_fact",
+      "hardware_categories": [
+        "GPU"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "price_types": [
+        "retail asking price"
+      ],
+      "measurement_units": [
+        "USD per listing"
+      ],
+      "measurement_contract": "USD per listing, separate reference MSRP",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 92,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 207,
+        "headline_eligible": 92
+      },
+      "dispositions": {
+        "cleaned": 228
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(22)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 228
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 228
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(39)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(17)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(17)",
+          "nullable": true,
+          "observed_blanks": 92
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(19)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "validated_reference_msrp_usd",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "calculated_msrp_premium_pct",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_capture_date_utc",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_product_id",
+          "sql_type": "VARCHAR(24)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_product_label",
+          "sql_type": "VARCHAR(31)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_vram_gb",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_msrp_usd",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_msrp_source",
+          "sql_type": "VARCHAR(428)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_title",
+          "sql_type": "VARCHAR(144)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_seller",
+          "sql_type": "VARCHAR(34)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_price_usd",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_premium_pct",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_verification_status",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Discovery-only listings occur."
+      ],
+      "redistribution_status": {
+        "gpu_price_observations": "unverified"
+      }
+    },
+    "cpu_benchmark_reference": {
+      "table_id": "cpu_benchmark_reference",
+      "path": "data/processed/staging/batch3_cpu_benchmark_reference.csv",
+      "source_dataset_ids": [
+        "cpumark_20240222"
+      ],
+      "row_count": 4607,
+      "sha256": "25d2206fc281330cc1d63b99e61f4bee2f8c1aada5db4b9c06f7806205104179",
+      "grain": "CPU model/snapshot",
+      "role": "reference",
+      "hardware_categories": [
+        "CPU"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "not applicable"
+      ],
+      "price_types": [
+        "benchmark score"
+      ],
+      "measurement_units": [
+        "CPU Mark"
+      ],
+      "measurement_contract": "CPU Mark score",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 0,
+        "reference_eligible": 4607,
+        "quantity_eligible": 0,
+        "in_analytical_window": 0
+      },
+      "dispositions": {
+        "cleaned": 4607
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 4607
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 4607
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(33)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(23)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": true,
+          "observed_blanks": 4607
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 4607
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 4607
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "normalized_model_name",
+          "sql_type": "VARCHAR(50)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "score",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "snapshot_date",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_CPU Name",
+          "sql_type": "VARCHAR(50)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_CPU Mark",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Snapshot date appears in filename only."
+      ],
+      "redistribution_status": {
+        "cpumark_20240222": "unverified"
+      }
+    },
+    "gpu_benchmark_reference": {
+      "table_id": "gpu_benchmark_reference",
+      "path": "data/processed/staging/batch3_gpu_benchmark_reference.csv",
+      "source_dataset_ids": [
+        "gpumark_20240222"
+      ],
+      "row_count": 2514,
+      "sha256": "1cfa0cb4e5c64cc06d8760489ae2e7c90acf974ec0af3fbfecd34631125d69b4",
+      "grain": "GPU model/snapshot",
+      "role": "reference",
+      "hardware_categories": [
+        "GPU"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "not applicable"
+      ],
+      "price_types": [
+        "benchmark score"
+      ],
+      "measurement_units": [
+        "Passmark G3D Mark"
+      ],
+      "measurement_contract": "PassMark G3D score",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 0,
+        "reference_eligible": 2514,
+        "quantity_eligible": 0,
+        "in_analytical_window": 0
+      },
+      "dispositions": {
+        "cleaned": 2514
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 2514
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 2514
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(33)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(23)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": true,
+          "observed_blanks": 2514
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 2514
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 2514
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "normalized_model_name",
+          "sql_type": "VARCHAR(50)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "score",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(17)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "snapshot_date",
+          "sql_type": "DATE",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Videocard Name",
+          "sql_type": "VARCHAR(50)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Passmark G3D Mark",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Snapshot date appears in filename only."
+      ],
+      "redistribution_status": {
+        "gpumark_20240222": "unverified"
+      }
+    },
+    "ratiodb_ram_capacity_prices": {
+      "table_id": "ratiodb_ram_capacity_prices",
+      "path": "data/processed/staging/batch3_ratiodb_ram_capacity_prices.csv",
+      "source_dataset_ids": [
+        "ratiodb_ram_price_history_type_2026_12_04"
+      ],
+      "row_count": 182,
+      "sha256": "0f95ec479f8985121713ee0c2b53b63671a27298499402af2901977949996e79",
+      "grain": "RAM segment/day",
+      "role": "price_fact",
+      "hardware_categories": [
+        "RAM"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "unknown"
+      ],
+      "price_types": [
+        "aggregate price per capacity"
+      ],
+      "measurement_units": [
+        "source dollars per GB"
+      ],
+      "measurement_contract": "unverified source dollars per GB",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 174,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 174
+      },
+      "dispositions": {
+        "cleaned": 182
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(41)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 182
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(58)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(18)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(34)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(27)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 174
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "segment",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "capacity_denominator",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(21)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(28)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_source_date",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_source_value",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Dollar sign alone does not identify currency. Aggregation estimator unverified."
+      ],
+      "redistribution_status": {
+        "ratiodb_ram_price_history_type_2026_12_04": "unverified"
+      }
+    },
+    "ratiodb_ssd_capacity_prices": {
+      "table_id": "ratiodb_ssd_capacity_prices",
+      "path": "data/processed/staging/batch3_ratiodb_ssd_capacity_prices.csv",
+      "source_dataset_ids": [
+        "ratiodb_ssd_price_history_type_2026_12_04"
+      ],
+      "row_count": 273,
+      "sha256": "f8a56c98c958b4c0a5222a63b130aadc643d45ee9b75d7d7fb8bf16d47531c42",
+      "grain": "SSD segment/day",
+      "role": "price_fact",
+      "hardware_categories": [
+        "SSD"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "unknown"
+      ],
+      "price_types": [
+        "aggregate price per capacity"
+      ],
+      "measurement_units": [
+        "source dollars per TB"
+      ],
+      "measurement_contract": "unverified source dollars per TB",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 261,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 261
+      },
+      "dispositions": {
+        "cleaned": 273
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(41)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 273
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(19)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(58)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(18)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(34)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(27)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 261
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "segment",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "capacity_denominator",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(21)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(28)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_source_date",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_source_value",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Dollar sign alone does not identify currency. Aggregation estimator unverified."
+      ],
+      "redistribution_status": {
+        "ratiodb_ssd_price_history_type_2026_12_04": "unverified"
+      }
+    },
+    "gpu_launch_reference": {
+      "table_id": "gpu_launch_reference",
+      "path": "data/processed/staging/batch3_gpu_launch_reference.csv",
+      "source_dataset_ids": [
+        "gpu_26_years"
+      ],
+      "row_count": 118,
+      "sha256": "3f9ed183a919fdcfaa875a811a6f2c37715a05c31f5de1dbd25df065711161be",
+      "grain": "GPU model/OEM/launch month/source row",
+      "role": "reference",
+      "hardware_categories": [
+        "GPU"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "price_types": [
+        "launch MSRP"
+      ],
+      "measurement_units": [
+        "USD launch MSRP"
+      ],
+      "measurement_contract": "USD launch MSRP per product",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 0,
+        "reference_eligible": 118,
+        "quantity_eligible": 0,
+        "in_analytical_window": 37
+      },
+      "dispositions": {
+        "cleaned": 118
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 118
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 118
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(29)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(43)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(20)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(19)",
+          "nullable": true,
+          "observed_blanks": 35
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Released_Year",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Released_Month",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Manufacturer",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_OEM",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_MSRP_USD",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_GPU_Name",
+          "sql_type": "VARCHAR(25)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Architecture",
+          "sql_type": "VARCHAR(25)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Codename",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Memory_GB",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Memory_Type",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Memory_Bus_Width",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Memory_Bandwidth_GBs",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Base_Clock_MHz",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Boost_Clock_MHz",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_CUDA_Cores",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 67
+        },
+        {
+          "name": "source_Stream_Processors",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 73
+        },
+        {
+          "name": "source_Tensor_Cores",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 90
+        },
+        {
+          "name": "source_RT_Cores",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 90
+        },
+        {
+          "name": "source_TMUs",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_ROPs",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_TDP_W",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Process_nm",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Transistors_M",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Die_Size_mm2",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_TFLOPS_FP32",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 29
+        },
+        {
+          "name": "source_PCIe",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Notes",
+          "sql_type": "VARCHAR(36)",
+          "nullable": true,
+          "observed_blanks": 115
+        }
+      ],
+      "limitations": [
+        "Stock_Price and Stock_Date concern a separate measure."
+      ],
+      "redistribution_status": {
+        "gpu_26_years": "unverified"
+      }
+    },
+    "gpu_stock_context": {
+      "table_id": "gpu_stock_context",
+      "path": "data/processed/staging/batch3_gpu_stock_context.csv",
+      "source_dataset_ids": [
+        "gpu_26_years"
+      ],
+      "row_count": 118,
+      "sha256": "418a4825e5b43fa4b6d7bea90669f9139f389bec06fa4f0bd2798c32f28b6475",
+      "grain": "GPU source row/stock date",
+      "role": "context",
+      "hardware_categories": [
+        "GPU"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "unknown"
+      ],
+      "price_types": [
+        "launch MSRP"
+      ],
+      "measurement_units": [
+        "source stock price unit unverified"
+      ],
+      "measurement_contract": "unverified stock-price unit",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 0,
+        "reference_eligible": 118,
+        "quantity_eligible": 0,
+        "in_analytical_window": 37
+      },
+      "dispositions": {
+        "cleaned": 118
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 118
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(29)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(43)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(17)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 37
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 118
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "stock_value",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(34)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_GPU_Name",
+          "sql_type": "VARCHAR(25)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Manufacturer",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_OEM",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Stock_Date",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Stock_Price",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Stock_Price and Stock_Date concern a separate measure."
+      ],
+      "redistribution_status": {
+        "gpu_26_years": "unverified"
+      }
+    },
+    "ebay_gpu_sold_statistics": {
+      "table_id": "ebay_gpu_sold_statistics",
+      "path": "data/processed/staging/batch3_ebay_gpu_sold_statistics.csv",
+      "source_dataset_ids": [
+        "gpu_time_series"
+      ],
+      "row_count": 1066,
+      "sha256": "cbc8da6f74826305c113a769c2a9bcebf121c8429465f16b796dba4045929533",
+      "grain": "GPU model/month",
+      "role": "price_fact",
+      "hardware_categories": [
+        "GPU"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "unknown"
+      ],
+      "price_types": [
+        "eBay sold-price statistic"
+      ],
+      "measurement_units": [
+        "source dollars per sold-price statistic"
+      ],
+      "measurement_contract": "unverified source dollars per sold-price statistic and quantity",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 1058,
+        "reference_eligible": 0,
+        "quantity_eligible": 1065,
+        "in_analytical_window": 1066
+      },
+      "dispositions": {
+        "cleaned": 1066
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 1066
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 1066
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(32)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(19)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(51)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(24)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(44)",
+          "nullable": true,
+          "observed_blanks": 1057
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 8
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_sold",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": true,
+          "observed_blanks": 1
+        },
+        {
+          "name": "estimator",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(39)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(25)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_GPU",
+          "sql_type": "VARCHAR(24)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_eBay Price",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 1
+        },
+        {
+          "name": "source_QTY Sold",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_Month",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Estimator, currency code and seller geography unverified."
+      ],
+      "redistribution_status": {
+        "gpu_time_series": "unverified"
+      }
+    },
+    "memradar_monthly_levels": {
+      "table_id": "memradar_monthly_levels",
+      "path": "data/processed/staging/batch3_memradar_monthly_levels.csv",
+      "source_dataset_ids": [
+        "memradar_price_index_monthly"
+      ],
+      "row_count": 256,
+      "sha256": "849623fc718a71c51d9a5f88ccc9164b91117973e96a620b5c08db9511c20793",
+      "grain": "segment/month",
+      "role": "price_fact",
+      "hardware_categories": [
+        "RAM",
+        "SSD"
+      ],
+      "markets": [
+        "United States"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "price_types": [
+        "aggregate median retail price and median price per capacity"
+      ],
+      "measurement_units": [
+        "USD per product"
+      ],
+      "measurement_contract": "USD per product and USD/GB medians",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "headline_eligible": 242,
+        "series_eligible": 242,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 242
+      },
+      "dispositions": {
+        "cleaned": 256
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(28)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 256
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 256
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(57)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(26)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(23)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 242
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "median_usd_per_gb_validated",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "validated_product_count",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(59)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_segment",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_month",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_median_price_usd",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_median_usd_per_gb",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_product_count",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Survivorship bias in Amazon.com catalog assembled July 2026. Product mix varies by month."
+      ],
+      "redistribution_status": {
+        "memradar_price_index_monthly": "unverified"
+      }
+    },
+    "memradar_matched_yoy": {
+      "table_id": "memradar_matched_yoy",
+      "path": "data/processed/staging/batch3_memradar_matched_yoy.csv",
+      "source_dataset_ids": [
+        "2026_11"
+      ],
+      "row_count": 4,
+      "sha256": "70c58506bafc7c377a97db2a65746b308b14c14e804f66eb2ee108d14c302514",
+      "grain": "segment/current month/base month/version",
+      "role": "index",
+      "hardware_categories": [
+        "RAM",
+        "SSD"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "not applicable"
+      ],
+      "price_types": [
+        "matched-product year-over-year statistics"
+      ],
+      "measurement_units": [
+        "percent as published"
+      ],
+      "measurement_contract": "percentage changes as published",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 4,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 4
+      },
+      "dispositions": {
+        "cleaned": 4
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 4
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 4
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(36)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(41)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(20)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 4
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": true,
+          "observed_blanks": 4
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(20)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "scale_evidence_url",
+          "sql_type": "VARCHAR(41)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(41)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_month",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_base_month",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_segment",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_metric_id",
+          "sql_type": "VARCHAR(22)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_metric_version",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_data_cutoff",
+          "sql_type": "VARCHAR(20)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_reconstructed",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_frozen_at",
+          "sql_type": "VARCHAR(20)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_generated_commit",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_rule",
+          "sql_type": "TEXT",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_n",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_median",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_p25",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_p75",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_rose_share",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_loo_low",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_loo_high",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_pair_count",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_exclusion_counts",
+          "sql_type": "VARCHAR(61)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_source_segment_key",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_source_url",
+          "sql_type": "VARCHAR(41)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Segment-level figures only. The paired listings behind them are shown on the source page and are not distributed as a file."
+      ],
+      "redistribution_status": {
+        "2026_11": "unverified"
+      }
+    },
+    "hdd_asking_prices": {
+      "table_id": "hdd_asking_prices",
+      "path": "data/processed/staging/batch3_hdd_asking_prices.csv",
+      "source_dataset_ids": [
+        "hdd_price_observations"
+      ],
+      "row_count": 137,
+      "sha256": "24cdf4d96cbb8ac078d5105370aaaafbbffa1303ea0aecc51057d5792287b2e2",
+      "grain": "listing/product/seller/capture day",
+      "role": "price_fact",
+      "hardware_categories": [
+        "HDD"
+      ],
+      "markets": [
+        "unknown"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "price_types": [
+        "retail asking price"
+      ],
+      "measurement_units": [
+        "USD per listing"
+      ],
+      "measurement_contract": "USD per listing and USD/TB",
+      "eligibility_fields": [
+        "headline_eligible",
+        "series_eligible",
+        "reference_eligible",
+        "quantity_eligible",
+        "in_analytical_window"
+      ],
+      "eligibility_counts": {
+        "series_eligible": 83,
+        "reference_eligible": 0,
+        "quantity_eligible": 0,
+        "in_analytical_window": 118,
+        "headline_eligible": 83
+      },
+      "dispositions": {
+        "cleaned": 137
+      },
+      "primary_key": [
+        "record_id"
+      ],
+      "candidate_keys": [],
+      "product_identity_scope": "dataset_id + source product_id (where supplied)",
+      "columns": [
+        {
+          "name": "record_id",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "dataset_id",
+          "sql_type": "VARCHAR(22)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "sql_type": "CHAR(64)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_row_number",
+          "sql_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "archive_member",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 137
+        },
+        {
+          "name": "nested_position",
+          "sql_type": "VARCHAR(16)",
+          "nullable": true,
+          "observed_blanks": 137
+        },
+        {
+          "name": "source_file",
+          "sql_type": "VARCHAR(39)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_name",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_documentation_url",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "market",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "table",
+          "sql_type": "VARCHAR(17)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "observation_period",
+          "sql_type": "VARCHAR(10)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "date_precision",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quality_flags",
+          "sql_type": "VARCHAR(17)",
+          "nullable": true,
+          "observed_blanks": 83
+        },
+        {
+          "name": "disposition",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "analytical_price",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "reference_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "price_type",
+          "sql_type": "VARCHAR(19)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "measurement_unit",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "validated_capacity_tb",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "validated_reported_usd_per_tb",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "calculated_usd_per_tb",
+          "sql_type": "DECIMAL(60,30)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "in_analytical_window",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "headline_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "series_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "quantity_eligible",
+          "sql_type": "BOOLEAN",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "currency",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_capture_date_utc",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_product_id",
+          "sql_type": "VARCHAR(21)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_product_label",
+          "sql_type": "VARCHAR(47)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_capacity_tb",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_title",
+          "sql_type": "VARCHAR(149)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_seller",
+          "sql_type": "VARCHAR(34)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_price_usd",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_usd_per_tb",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        },
+        {
+          "name": "source_verification_status",
+          "sql_type": "VARCHAR(16)",
+          "nullable": false,
+          "observed_blanks": 0
+        }
+      ],
+      "limitations": [
+        "Includes discovery_only listings."
+      ],
+      "redistribution_status": {
+        "hdd_price_observations": "unverified"
+      }
+    }
+  }
+}

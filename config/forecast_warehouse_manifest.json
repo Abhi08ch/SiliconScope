@@ -1,0 +1,1140 @@
+{
+  "generation_report": {
+    "file": "forecast_generation.json",
+    "sha256": "9970e406c25590dee082e0726434fc643d127b5b998c531f2221247d0fffa445"
+  },
+  "datasets": {
+    "forecast_series": {
+      "file": "forecast_series.csv",
+      "view": "rpt_forecast_series",
+      "sha256": "36f9000d9cdd4d592370c1fb7b61e0095bc5c7c9fbc65013e05881256ab076a5",
+      "row_count": 14,
+      "key": [
+        "generation_id",
+        "forecast_series_id"
+      ],
+      "stored_columns": [
+        "generation_id",
+        "forecast_series_id",
+        "dataset_id",
+        "series_id",
+        "methodology",
+        "market",
+        "currency",
+        "measurement_unit",
+        "readiness_status",
+        "conditional_eligibility",
+        "first_observation_month",
+        "latest_observation_month",
+        "actual_months",
+        "fit_months",
+        "horizon_3_supported",
+        "horizon_6_supported",
+        "horizon_12_supported",
+        "readiness_reasons"
+      ],
+      "columns": {
+        "forecast_series_id": {
+          "sql_type": "char(64)",
+          "nullable": false
+        },
+        "dataset_id": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        },
+        "series_id": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        },
+        "methodology": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "market": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "currency": {
+          "sql_type": "varchar(8)",
+          "nullable": false
+        },
+        "measurement_unit": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "readiness_status": {
+          "sql_type": "varchar(32)",
+          "nullable": false
+        },
+        "conditional_eligibility": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "first_observation_month": {
+          "sql_type": "date",
+          "nullable": false
+        },
+        "latest_observation_month": {
+          "sql_type": "date",
+          "nullable": false
+        },
+        "actual_months": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "fit_months": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "horizon_3_supported": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "horizon_6_supported": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "horizon_12_supported": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "readiness_reasons": {
+          "sql_type": "text",
+          "nullable": false
+        }
+      }
+    },
+    "forecast_actuals": {
+      "file": "forecast_actuals.csv",
+      "view": "rpt_forecast_actuals",
+      "sha256": "4063d5b690a2a114a08b1f6dcb4970f025b1f22f95bb00d0ba5f723444e9aee0",
+      "row_count": 695,
+      "key": [
+        "generation_id",
+        "forecast_series_id",
+        "observation_month"
+      ],
+      "stored_columns": [
+        "generation_id",
+        "forecast_series_id",
+        "observation_month",
+        "actual_price"
+      ],
+      "columns": {
+        "forecast_series_id": {
+          "sql_type": "char(64)",
+          "nullable": false
+        },
+        "observation_month": {
+          "sql_type": "date",
+          "nullable": false
+        },
+        "actual_price": {
+          "sql_type": "decimal(64,30)",
+          "nullable": false
+        }
+      }
+    },
+    "forecast_production_models": {
+      "file": "production_models.csv",
+      "view": "rpt_forecast_production_models",
+      "sha256": "3c3a36d1e55059f013866274ff94020b311a2bb58bbaaaa66682abd81a949442",
+      "row_count": 30,
+      "key": [
+        "generation_id",
+        "forecast_series_id",
+        "requested_horizon"
+      ],
+      "stored_columns": [
+        "generation_id",
+        "forecast_series_id",
+        "requested_horizon",
+        "readiness_status",
+        "projection_status",
+        "conditional_eligibility",
+        "provisional_model",
+        "production_model",
+        "challenger_model",
+        "production_selection_reason",
+        "provisional_selection_reason",
+        "provisional_selection_mae",
+        "selection_naive_mae",
+        "selection_origins",
+        "independent_assessment_available",
+        "independent_comparison_usable",
+        "assessment_origins",
+        "provisional_assessment_mae",
+        "naive_assessment_mae",
+        "provisional_assessment_skill",
+        "policy_independently_validated",
+        "primary_fit_status",
+        "primary_fit_warnings",
+        "primary_fit_reason",
+        "primary_fit_diagnostics",
+        "primary_fit_configuration",
+        "primary_fit_converged",
+        "challenger_fit_status",
+        "challenger_fit_warnings",
+        "challenger_fit_reason",
+        "challenger_fit_diagnostics",
+        "challenger_fit_configuration",
+        "challenger_fit_converged"
+      ],
+      "columns": {
+        "forecast_series_id": {
+          "sql_type": "char(64)",
+          "nullable": false
+        },
+        "dataset_id": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        },
+        "series_id": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        },
+        "methodology": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "market": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "currency": {
+          "sql_type": "varchar(8)",
+          "nullable": false
+        },
+        "measurement_unit": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "requested_horizon": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "readiness_status": {
+          "sql_type": "varchar(32)",
+          "nullable": false
+        },
+        "projection_status": {
+          "sql_type": "varchar(32)",
+          "nullable": false
+        },
+        "conditional_eligibility": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "provisional_model": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "production_model": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "challenger_model": {
+          "sql_type": "varchar(48)",
+          "nullable": true
+        },
+        "production_selection_reason": {
+          "sql_type": "text",
+          "nullable": false
+        },
+        "provisional_selection_reason": {
+          "sql_type": "text",
+          "nullable": false
+        },
+        "provisional_selection_mae": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "selection_naive_mae": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "selection_origins": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "independent_assessment_available": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "independent_comparison_usable": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "assessment_origins": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "provisional_assessment_mae": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "naive_assessment_mae": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "provisional_assessment_skill": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "policy_independently_validated": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "primary_fit_status": {
+          "sql_type": "varchar(24)",
+          "nullable": false
+        },
+        "primary_fit_warnings": {
+          "sql_type": "json",
+          "nullable": false
+        },
+        "primary_fit_reason": {
+          "sql_type": "text",
+          "nullable": true
+        },
+        "primary_fit_diagnostics": {
+          "sql_type": "json",
+          "nullable": false
+        },
+        "primary_fit_configuration": {
+          "sql_type": "json",
+          "nullable": false
+        },
+        "primary_fit_converged": {
+          "sql_type": "tinyint unsigned",
+          "nullable": true
+        },
+        "challenger_fit_status": {
+          "sql_type": "varchar(24)",
+          "nullable": true
+        },
+        "challenger_fit_warnings": {
+          "sql_type": "json",
+          "nullable": true
+        },
+        "challenger_fit_reason": {
+          "sql_type": "text",
+          "nullable": true
+        },
+        "challenger_fit_diagnostics": {
+          "sql_type": "json",
+          "nullable": true
+        },
+        "challenger_fit_configuration": {
+          "sql_type": "json",
+          "nullable": true
+        },
+        "challenger_fit_converged": {
+          "sql_type": "tinyint unsigned",
+          "nullable": true
+        }
+      }
+    },
+    "forecast_model_performance": {
+      "file": "forecast_model_performance.csv",
+      "view": "rpt_forecast_model_performance",
+      "sha256": "bc7495b952212392cd8d76170cd57426a6bd103b7e9006e611c5a507270c144e",
+      "row_count": 316,
+      "key": [
+        "generation_id",
+        "forecast_series_id",
+        "requested_horizon",
+        "scope",
+        "model"
+      ],
+      "stored_columns": [
+        "generation_id",
+        "forecast_series_id",
+        "scope",
+        "model",
+        "scheduled_origins",
+        "successful_origins",
+        "failed_origins",
+        "fit_success_rate",
+        "complete",
+        "convergence_failures",
+        "warning_origins",
+        "mae",
+        "rmse",
+        "smape",
+        "mase",
+        "mase_defined_origins",
+        "mean_forecast_bias",
+        "naive_mae",
+        "skill",
+        "skill_undefined_reason",
+        "requested_horizon"
+      ],
+      "columns": {
+        "forecast_series_id": {
+          "sql_type": "char(64)",
+          "nullable": false
+        },
+        "dataset_id": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        },
+        "series_id": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        },
+        "methodology": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "market": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "currency": {
+          "sql_type": "varchar(8)",
+          "nullable": false
+        },
+        "measurement_unit": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "scope": {
+          "sql_type": "varchar(16)",
+          "nullable": false
+        },
+        "model": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "scheduled_origins": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "successful_origins": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "failed_origins": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "fit_success_rate": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "complete": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "convergence_failures": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "warning_origins": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "mae": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "rmse": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "smape": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "mase": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "mase_defined_origins": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "mean_forecast_bias": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "naive_mae": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "skill": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "skill_undefined_reason": {
+          "sql_type": "text",
+          "nullable": true
+        },
+        "requested_horizon": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        }
+      }
+    },
+    "forecast_paths": {
+      "file": "future_forecasts.csv",
+      "view": "rpt_forecast_paths",
+      "sha256": "f647b383a5457d5ad48ee38fa559479a1e097a0a2282ce52f13b9dc575d7d977",
+      "row_count": 255,
+      "key": [
+        "generation_id",
+        "forecast_series_id",
+        "forecast_origin_month",
+        "requested_horizon",
+        "scenario_type",
+        "forecast_step"
+      ],
+      "stored_columns": [
+        "generation_id",
+        "forecast_series_id",
+        "forecast_origin_month",
+        "requested_horizon",
+        "scenario_type",
+        "scenario_model",
+        "production_model",
+        "provisional_model",
+        "conditional_eligibility",
+        "forecast_target_month",
+        "forecast_step",
+        "forecast_price",
+        "latest_actual_price",
+        "latest_actual_observation_month",
+        "projected_absolute_change",
+        "projected_percentage_change",
+        "fit_status",
+        "converged",
+        "model_configuration",
+        "lower_bound",
+        "upper_bound",
+        "uncertainty_available",
+        "uncertainty_method"
+      ],
+      "columns": {
+        "forecast_series_id": {
+          "sql_type": "char(64)",
+          "nullable": false
+        },
+        "dataset_id": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        },
+        "series_id": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        },
+        "methodology": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "market": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "currency": {
+          "sql_type": "varchar(8)",
+          "nullable": false
+        },
+        "measurement_unit": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "forecast_origin_month": {
+          "sql_type": "date",
+          "nullable": false
+        },
+        "requested_horizon": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "scenario_type": {
+          "sql_type": "varchar(12)",
+          "nullable": false
+        },
+        "scenario_model": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "production_model": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "provisional_model": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "conditional_eligibility": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "generation_id": {
+          "sql_type": "char(64)",
+          "nullable": false
+        },
+        "generated_at_utc": {
+          "sql_type": "datetime",
+          "nullable": false
+        },
+        "historical_cutoff": {
+          "sql_type": "date",
+          "nullable": false
+        },
+        "forecast_target_month": {
+          "sql_type": "date",
+          "nullable": false
+        },
+        "forecast_step": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "forecast_price": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "latest_actual_price": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "latest_actual_observation_month": {
+          "sql_type": "date",
+          "nullable": false
+        },
+        "projected_absolute_change": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "projected_percentage_change": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "fit_status": {
+          "sql_type": "varchar(24)",
+          "nullable": false
+        },
+        "converged": {
+          "sql_type": "tinyint unsigned",
+          "nullable": true
+        },
+        "model_configuration": {
+          "sql_type": "json",
+          "nullable": false
+        },
+        "lower_bound": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "upper_bound": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "uncertainty_available": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "uncertainty_method": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        }
+      }
+    },
+    "forecast_uncertainty": {
+      "file": "uncertainty_diagnostics.csv",
+      "view": "rpt_forecast_uncertainty",
+      "sha256": "6f63fa9c6e6c91088722b6ba6a9ee9d0446cd3cb28771bc68b6c256fef24641c",
+      "row_count": 255,
+      "key": [
+        "generation_id",
+        "forecast_series_id",
+        "forecast_origin_month",
+        "requested_horizon",
+        "scenario_type",
+        "forecast_step"
+      ],
+      "stored_columns": [
+        "generation_id",
+        "forecast_series_id",
+        "forecast_origin_month",
+        "requested_horizon",
+        "scenario_type",
+        "scenario_model",
+        "production_model",
+        "provisional_model",
+        "conditional_eligibility",
+        "forecast_target_month",
+        "forecast_step",
+        "fit_status",
+        "residual_horizon",
+        "residual_count",
+        "horizon_spaced_origins",
+        "assessment_residual_count",
+        "historical_error_std",
+        "historical_error_median",
+        "historical_error_min",
+        "historical_error_max",
+        "historical_forecast_bias",
+        "minimum_residuals",
+        "minimum_horizon_spaced",
+        "uncertainty_method",
+        "uncertainty_reason",
+        "lower_bound",
+        "upper_bound",
+        "uncertainty_available"
+      ],
+      "columns": {
+        "forecast_series_id": {
+          "sql_type": "char(64)",
+          "nullable": false
+        },
+        "dataset_id": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        },
+        "series_id": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        },
+        "methodology": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "market": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "currency": {
+          "sql_type": "varchar(8)",
+          "nullable": false
+        },
+        "measurement_unit": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "forecast_origin_month": {
+          "sql_type": "date",
+          "nullable": false
+        },
+        "requested_horizon": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "scenario_type": {
+          "sql_type": "varchar(12)",
+          "nullable": false
+        },
+        "scenario_model": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "production_model": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "provisional_model": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "conditional_eligibility": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "generation_id": {
+          "sql_type": "char(64)",
+          "nullable": false
+        },
+        "generated_at_utc": {
+          "sql_type": "datetime",
+          "nullable": false
+        },
+        "historical_cutoff": {
+          "sql_type": "date",
+          "nullable": false
+        },
+        "forecast_target_month": {
+          "sql_type": "date",
+          "nullable": false
+        },
+        "forecast_step": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "fit_status": {
+          "sql_type": "varchar(24)",
+          "nullable": false
+        },
+        "residual_horizon": {
+          "sql_type": "smallint unsigned",
+          "nullable": true
+        },
+        "residual_count": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "horizon_spaced_origins": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "assessment_residual_count": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "historical_error_std": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "historical_error_median": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "historical_error_min": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "historical_error_max": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "historical_forecast_bias": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "minimum_residuals": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "minimum_horizon_spaced": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "uncertainty_method": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        },
+        "uncertainty_reason": {
+          "sql_type": "text",
+          "nullable": false
+        },
+        "lower_bound": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "upper_bound": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "uncertainty_available": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        }
+      }
+    },
+    "forecast_summary": {
+      "file": "forecast_summary.csv",
+      "view": "rpt_forecast_summary",
+      "sha256": "605927613587aacb0372bc1657782b11fca8e4b03c5f9922f86815a6249e1c30",
+      "row_count": 44,
+      "key": [
+        "generation_id",
+        "forecast_series_id",
+        "forecast_origin_month",
+        "requested_horizon",
+        "scenario_type"
+      ],
+      "stored_columns": [
+        "generation_id",
+        "forecast_series_id",
+        "forecast_origin_month",
+        "requested_horizon",
+        "scenario_type",
+        "scenario_model",
+        "production_model",
+        "provisional_model",
+        "conditional_eligibility",
+        "latest_actual_price",
+        "latest_actual_observation_month",
+        "terminal_forecast_price",
+        "terminal_forecast_month",
+        "projected_percentage_change",
+        "fit_status",
+        "fit_failure_reason",
+        "backtest_mae",
+        "backtest_rmse",
+        "backtest_smape",
+        "backtest_mase",
+        "naive_backtest_mae",
+        "naive_backtest_rmse",
+        "naive_backtest_smape",
+        "naive_backtest_mase",
+        "selection_mae",
+        "selection_rmse",
+        "selection_smape",
+        "selection_mase",
+        "assessment_mae",
+        "assessment_rmse",
+        "assessment_smape",
+        "assessment_mase",
+        "backtest_metric_scope",
+        "selection_metric_scope",
+        "comparable_backtest_origins",
+        "successful_backtest_origins",
+        "selection_metrics_independent",
+        "assessment_model_origins",
+        "assessment_model_mae_available",
+        "independent_assessment_available",
+        "provisional_assessment_mae",
+        "naive_assessment_mae",
+        "policy_independently_validated",
+        "exact_horizon_residuals",
+        "horizon_spaced_residual_origins",
+        "lower_bound",
+        "upper_bound",
+        "uncertainty_available",
+        "uncertainty_method",
+        "uncertainty_reason",
+        "limitations"
+      ],
+      "columns": {
+        "forecast_series_id": {
+          "sql_type": "char(64)",
+          "nullable": false
+        },
+        "dataset_id": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        },
+        "series_id": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        },
+        "methodology": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "market": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "currency": {
+          "sql_type": "varchar(8)",
+          "nullable": false
+        },
+        "measurement_unit": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "forecast_origin_month": {
+          "sql_type": "date",
+          "nullable": false
+        },
+        "requested_horizon": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "scenario_type": {
+          "sql_type": "varchar(12)",
+          "nullable": false
+        },
+        "scenario_model": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "production_model": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "provisional_model": {
+          "sql_type": "varchar(48)",
+          "nullable": false
+        },
+        "conditional_eligibility": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "generation_id": {
+          "sql_type": "char(64)",
+          "nullable": false
+        },
+        "generated_at_utc": {
+          "sql_type": "datetime",
+          "nullable": false
+        },
+        "historical_cutoff": {
+          "sql_type": "date",
+          "nullable": false
+        },
+        "latest_actual_price": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "latest_actual_observation_month": {
+          "sql_type": "date",
+          "nullable": false
+        },
+        "terminal_forecast_price": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "terminal_forecast_month": {
+          "sql_type": "date",
+          "nullable": false
+        },
+        "projected_percentage_change": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "fit_status": {
+          "sql_type": "varchar(24)",
+          "nullable": false
+        },
+        "fit_failure_reason": {
+          "sql_type": "text",
+          "nullable": true
+        },
+        "backtest_mae": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "backtest_rmse": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "backtest_smape": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "backtest_mase": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "naive_backtest_mae": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "naive_backtest_rmse": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "naive_backtest_smape": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "naive_backtest_mase": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "selection_mae": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "selection_rmse": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "selection_smape": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "selection_mase": {
+          "sql_type": "decimal(50,24)",
+          "nullable": false
+        },
+        "assessment_mae": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "assessment_rmse": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "assessment_smape": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "assessment_mase": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "backtest_metric_scope": {
+          "sql_type": "varchar(24)",
+          "nullable": false
+        },
+        "selection_metric_scope": {
+          "sql_type": "varchar(32)",
+          "nullable": false
+        },
+        "comparable_backtest_origins": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "successful_backtest_origins": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "selection_metrics_independent": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "assessment_model_origins": {
+          "sql_type": "smallint unsigned",
+          "nullable": true
+        },
+        "assessment_model_mae_available": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "independent_assessment_available": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "provisional_assessment_mae": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "naive_assessment_mae": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "policy_independently_validated": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "exact_horizon_residuals": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "horizon_spaced_residual_origins": {
+          "sql_type": "smallint unsigned",
+          "nullable": false
+        },
+        "lower_bound": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "upper_bound": {
+          "sql_type": "decimal(50,24)",
+          "nullable": true
+        },
+        "uncertainty_available": {
+          "sql_type": "tinyint unsigned",
+          "nullable": false
+        },
+        "uncertainty_method": {
+          "sql_type": "varchar(64)",
+          "nullable": false
+        },
+        "uncertainty_reason": {
+          "sql_type": "text",
+          "nullable": false
+        },
+        "limitations": {
+          "sql_type": "text",
+          "nullable": false
+        }
+      }
+    }
+  }
+}

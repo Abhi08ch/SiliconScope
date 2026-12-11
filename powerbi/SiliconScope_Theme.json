@@ -1,0 +1,41 @@
+{
+  "name": "SiliconScope - Market Intelligence",
+  "dataColors": [
+    "#38BDF8",
+    "#2DD4BF",
+    "#FB923C",
+    "#818CF8",
+    "#34D399",
+    "#F472B6",
+    "#FBBF24",
+    "#94A3B8"
+  ],
+  "background": "#0B1424",
+  "foreground": "#F1F5F9",
+  "tableAccent": "#38BDF8",
+  "good": "#34D399",
+  "neutral": "#94A3B8",
+  "bad": "#FB923C",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 32,
+      "color": "#F1F5F9"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#F1F5F9"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#F1F5F9"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#94A3B8"
+    }
+  }
+}
